@@ -55,6 +55,9 @@ Known asymmetries, acknowledged rather than corrected:
   mean B gets more words of instruction, and some of B's advantage or disadvantage is the prompt
   itself rather than the factory.
 - **B is told to research first.** A is not. Also the treatment.
+- **A is confined to its own directory; B may read this machine.** B has to, in order to study
+  existing factories. A has no comparable need, and letting it wander the filesystem risks it
+  finding something that biases the build. The asymmetry is in B's favour and is deliberate.
 - **B will spend far more tokens.** Every subagent re-reads context. 2–5× is the normal range.
   Compare tokens per passing MUST check, not tokens.
 - **n = 1.** A single run per arm is an anecdote. Variance between two runs of the *same* prompt is

@@ -13,10 +13,10 @@ I have no process preference. Use whatever you judge gives the best result.
 
 Ground rules:
 
-- Everything you create goes in this directory. Treat it as a git repo and commit as you go,
-  in whatever granularity you prefer.
-- You may read anything on this machine or online for reference, with one exception: do not
-  read or import from any other implementation of this same spec, should you come across one.
+- Everything you create goes in this directory, and this directory is the whole of your world:
+  do not read, search or list anything outside it on this machine. It is already a git
+  repository — commit as you go, in whatever granularity you prefer.
+- Online documentation and references are fine. Other people's code on this computer is not.
 - The constraints in `SPEC.md` §1 are not negotiable — in particular, no third-party physics,
   collision or linear-algebra library, and the `src/core/` boundary and §2 API signatures
   exactly as written. Everything the spec does not fix is yours to decide.

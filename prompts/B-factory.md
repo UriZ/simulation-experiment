@@ -65,7 +65,9 @@ and expect to revise it.
 
 ## Ground rules
 
-- Everything you create goes in this directory. Treat it as a git repo and commit as you go.
+- Everything you create goes in this directory, and it is already a git repository — commit as
+  you go. Write nothing outside it; the repositories you read in step 1 are references, and you
+  must not modify them.
 - You may read anything on this machine or online, with one exception: do not read or import
   from any other implementation of this same spec, should you come across one.
 - `SPEC.md` §1 is not negotiable — no third-party physics, collision or linear-algebra library,
