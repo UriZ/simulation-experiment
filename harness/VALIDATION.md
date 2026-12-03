@@ -69,6 +69,22 @@ fails it narrowly.
 bar by a factor of two. If an arm fails that check at around 0.01–0.02 m, read it as a tuning
 difference rather than a broken solver before counting it against them.
 
+## Looking at the benchmark scenes
+
+The eight scenes were authored programmatically, so they were inspected by running them. The
+inspector renders them with the Box2D adapter:
+
+```bash
+cd harness/validation
+../node_modules/.bin/esbuild viewer.ts --bundle --outfile=viewer.js --loader:.json=json --format=iife
+open viewer.html
+```
+
+It is a scene inspector for the lab, not a reference implementation of the spec's UI, and no arm
+ever sees it. All eight scenes behave: the stack stands, 10° and 25° hold while 40° slides, the
+cradle ejects the far ball, the dominoes topple into the sensor and score 10 at about 7 s, the
+orbits hold, and the 300-body scene runs 1083 contacts at 3 ms a step.
+
 ## Reproducing
 
 ```bash

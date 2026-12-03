@@ -287,6 +287,10 @@ export function createWorld (options: any = {}) {
         rules: rules.map(r => r.desc)
       }
     },
+    // Debug hooks for the lab's scene inspector. Not part of SPEC §2 — the adapter is not an arm.
+    __shape: (id: string) => byId.get(id)?.desc.shape,
+    __joints: () => joints.map(j => j.desc),
+    __isSensor: (id: string) => !!byId.get(id)?.sensor,
     __setMaterials (m: any) { materials = m ?? {} },
     __setScore (s: number) { score = s }
   }

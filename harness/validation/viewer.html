@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>benchmark scene inspector</title>
+<style>
+  body{margin:0;background:#0d1526;color:#e2e8f0;font:14px ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
+  header{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid #1e293b}
+  select,button{background:#16233d;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer}
+  button:hover{border-color:#a78bfa}
+  #hud{margin-left:auto;color:#8094b0;font-variant-numeric:tabular-nums;font-size:12.5px}
+  canvas{display:block}
+</style>
+<header>
+  <select id="scene"></select>
+  <button id="play">play / pause</button>
+  <button id="step">step</button>
+  <button id="reset">reset</button>
+  <span id="hud"></span>
+</header>
+<canvas id="view" width="1280" height="720"></canvas>
+<script src="viewer.js"></script>
