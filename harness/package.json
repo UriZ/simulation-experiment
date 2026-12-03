@@ -1,0 +1,13 @@
+{
+  "name": "sim-harness",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "conformance": "node --import tsx conformance.mjs",
+    "eval": "node eval.mjs"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "playwright": "^1.64.0"
+  }
+}
