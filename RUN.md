@@ -99,9 +99,11 @@ Calibration: a stub core that applies gravity and does no collision detection at
 **0/26 MUST and 0/5 SHOULD**. Every check verifies its own preconditions — it reports a pass only
 if the scenario it needed actually happened — so nothing is credited to a core that does nothing.
 
-The complementary risk is untested: the suite has never been run against a *working* engine, so a
-systematically over-strict check would mark a correct implementation wrong, and would do it to
-both arms. Validating against a reference core is the remaining gap (see below).
+At the other end, a planck-js (Box2D) adapter scores **25/26 MUST and 5/5 SHOULD**, the one failure
+being the banned-dependency check correctly flagging planck. So the suite is calibrated against
+both a broken implementation and a battle-tested one. See `harness/VALIDATION.md` for what that
+found, and for how much headroom Box2D has on each numeric bar — `resting-single-body` clears its
+tolerance by only 2×, so a narrow failure there is a tuning difference, not a broken solver.
 
 ## Scorecard
 

@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "name": "02-stack",
+  "world": {
+    "gravity": {
+      "x": 0,
+      "y": -9.81
+    },
+    "fixedTimeStep": 0.016666666666666666,
+    "seed": 0
+  },
+  "materials": {
+    "stone": {
+      "density": 2.4,
+      "restitution": 0.1,
+      "friction": 0.6
+    },
+    "rubber": {
+      "density": 1.2,
+      "restitution": 0.85,
+      "friction": 0.5
+    },
+    "steel": {
+      "density": 7.8,
+      "restitution": 0.4,
+      "friction": 0.3
+    }
+  },
+  "bodies": [
+    {
+      "id": "ground",
+      "shape": {
+        "kind": "box",
+        "width": 60,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": -0.5
+      },
+      "static": true,
+      "friction": 0.6,
+      "restitution": 0
+    },
+    {
+      "id": "box0",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": 0.5
+      },
+      "material": "stone",
+      "tags": [
+        "box"
+      ]
+    },
+    {
+      "id": "box1",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": 1.502
+      },
+      "material": "stone",
+      "tags": [
+        "box"
+      ]
+    },
+    {
+      "id": "box2",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": 2.504
+      },
+      "material": "stone",
+      "tags": [
+        "box"
+      ]
+    },
+    {
+      "id": "box3",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": 3.5060000000000002
+      },
+      "material": "stone",
+      "tags": [
+        "box"
+      ]
+    },
+    {
+      "id": "box4",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": 4.508
+      },
+      "material": "stone",
+      "tags": [
+        "box"
+      ]
+    },
+    {
+      "id": "box5",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": 5.51
+      },
+      "material": "stone",
+      "tags": [
+        "box"
+      ]
+    },
+    {
+      "id": "box6",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": 6.5120000000000005
+      },
+      "material": "stone",
+      "tags": [
+        "box"
+      ]
+    },
+    {
+      "id": "box7",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": 7.514
+      },
+      "material": "stone",
+      "tags": [
+        "box"
+      ]
+    },
+    {
+      "id": "box8",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": 8.516
+      },
+      "material": "stone",
+      "tags": [
+        "box"
+      ]
+    },
+    {
+      "id": "box9",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": 9.518
+      },
+      "material": "stone",
+      "tags": [
+        "box"
+      ]
+    }
+  ],
+  "fields": [],
+  "joints": [],
+  "rules": []
+}

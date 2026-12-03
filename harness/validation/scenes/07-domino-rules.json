@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "name": "07-domino-rules",
+  "world": {
+    "gravity": {
+      "x": 0,
+      "y": -9.81
+    },
+    "fixedTimeStep": 0.016666666666666666,
+    "seed": 0
+  },
+  "materials": {
+    "stone": {
+      "density": 2.4,
+      "restitution": 0.1,
+      "friction": 0.6
+    },
+    "rubber": {
+      "density": 1.2,
+      "restitution": 0.85,
+      "friction": 0.5
+    },
+    "steel": {
+      "density": 7.8,
+      "restitution": 0.4,
+      "friction": 0.3
+    }
+  },
+  "bodies": [
+    {
+      "id": "ground",
+      "shape": {
+        "kind": "box",
+        "width": 40,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": -0.5
+      },
+      "static": true,
+      "friction": 0.6,
+      "restitution": 0
+    },
+    {
+      "id": "d0",
+      "shape": {
+        "kind": "box",
+        "width": 0.18,
+        "height": 1.6
+      },
+      "position": {
+        "x": -6,
+        "y": 0.8
+      },
+      "material": "stone",
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "d1",
+      "shape": {
+        "kind": "box",
+        "width": 0.18,
+        "height": 1.6
+      },
+      "position": {
+        "x": -5.25,
+        "y": 0.8
+      },
+      "material": "stone",
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "d2",
+      "shape": {
+        "kind": "box",
+        "width": 0.18,
+        "height": 1.6
+      },
+      "position": {
+        "x": -4.5,
+        "y": 0.8
+      },
+      "material": "stone",
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "d3",
+      "shape": {
+        "kind": "box",
+        "width": 0.18,
+        "height": 1.6
+      },
+      "position": {
+        "x": -3.75,
+        "y": 0.8
+      },
+      "material": "stone",
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "d4",
+      "shape": {
+        "kind": "box",
+        "width": 0.18,
+        "height": 1.6
+      },
+      "position": {
+        "x": -3,
+        "y": 0.8
+      },
+      "material": "stone",
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "d5",
+      "shape": {
+        "kind": "box",
+        "width": 0.18,
+        "height": 1.6
+      },
+      "position": {
+        "x": -2.25,
+        "y": 0.8
+      },
+      "material": "stone",
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "d6",
+      "shape": {
+        "kind": "box",
+        "width": 0.18,
+        "height": 1.6
+      },
+      "position": {
+        "x": -1.5,
+        "y": 0.8
+      },
+      "material": "stone",
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "d7",
+      "shape": {
+        "kind": "box",
+        "width": 0.18,
+        "height": 1.6
+      },
+      "position": {
+        "x": -0.75,
+        "y": 0.8
+      },
+      "material": "stone",
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "d8",
+      "shape": {
+        "kind": "box",
+        "width": 0.18,
+        "height": 1.6
+      },
+      "position": {
+        "x": 0,
+        "y": 0.8
+      },
+      "material": "stone",
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "d9",
+      "shape": {
+        "kind": "box",
+        "width": 0.18,
+        "height": 1.6
+      },
+      "position": {
+        "x": 0.75,
+        "y": 0.8
+      },
+      "material": "stone",
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "d10",
+      "shape": {
+        "kind": "box",
+        "width": 0.18,
+        "height": 1.6
+      },
+      "position": {
+        "x": 1.5,
+        "y": 0.8
+      },
+      "material": "stone",
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "d11",
+      "shape": {
+        "kind": "box",
+        "width": 0.18,
+        "height": 1.6
+      },
+      "position": {
+        "x": 2.25,
+        "y": 0.8
+      },
+      "material": "stone",
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "nudge",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.35
+      },
+      "position": {
+        "x": -8.5,
+        "y": 2.4
+      },
+      "velocity": {
+        "x": 5,
+        "y": 0
+      },
+      "material": "steel",
+      "tags": [
+        "ball"
+      ]
+    },
+    {
+      "id": "goal",
+      "shape": {
+        "kind": "box",
+        "width": 1.2,
+        "height": 3
+      },
+      "position": {
+        "x": 4.4,
+        "y": 1.5
+      },
+      "static": true,
+      "sensor": true,
+      "tags": [
+        "goal"
+      ]
+    }
+  ],
+  "fields": [],
+  "joints": [],
+  "rules": [
+    {
+      "id": "scoreGoal",
+      "when": {
+        "event": "sensor",
+        "a": "goal",
+        "b": "domino"
+      },
+      "then": [
+        {
+          "do": "score",
+          "amount": 10
+        },
+        {
+          "do": "emit",
+          "name": "toppled"
+        }
+      ]
+    },
+    {
+      "id": "burst",
+      "when": {
+        "event": "contact",
+        "a": "ball",
+        "b": "domino"
+      },
+      "then": [
+        {
+          "do": "spawn",
+          "body": {
+            "shape": {
+              "kind": "circle",
+              "radius": 0.12
+            },
+            "position": {
+              "x": 0,
+              "y": 6
+            },
+            "material": "rubber",
+            "tags": [
+              "spark"
+            ]
+          },
+          "at": "contact"
+        }
+      ]
+    }
+  ]
+}

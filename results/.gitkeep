@@ -1,0 +1,1 @@
+Grader output lands here. Tracked so the directory survives a clone — conformance.mjs and eval.mjs both write into it and fail if it is missing.

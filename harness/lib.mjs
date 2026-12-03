@@ -22,10 +22,14 @@ export function rampPoint (center, angle, hh, along, clearance) {
   }
 }
 
+/** Angle normalised to (-pi, pi]. Two angles 2*pi apart are the same orientation, and engines
+ *  that store a transform as sin/cos (Box2D does) return the wrapped value after a round-trip. */
+export const wrapAngle = a => Math.atan2(Math.sin(a), Math.cos(a))
+
 /** Canonical, full-precision projection of world state, for identity comparisons. */
 export function snapshot (world) {
   return JSON.stringify(world.bodies().map(b => [
-    b.id, b.position.x, b.position.y, b.angle, b.velocity.x, b.velocity.y, b.angularVelocity
+    b.id, b.position.x, b.position.y, wrapAngle(b.angle), b.velocity.x, b.velocity.y, b.angularVelocity
   ]))
 }
 

@@ -1,0 +1,4776 @@
+{
+  "version": 1,
+  "name": "08-stress-300",
+  "world": {
+    "gravity": {
+      "x": 0,
+      "y": -9.81
+    },
+    "fixedTimeStep": 0.016666666666666666,
+    "seed": 0
+  },
+  "materials": {
+    "stone": {
+      "density": 2.4,
+      "restitution": 0.1,
+      "friction": 0.6
+    },
+    "rubber": {
+      "density": 1.2,
+      "restitution": 0.85,
+      "friction": 0.5
+    },
+    "steel": {
+      "density": 7.8,
+      "restitution": 0.4,
+      "friction": 0.3
+    }
+  },
+  "bodies": [
+    {
+      "id": "floor",
+      "shape": {
+        "kind": "box",
+        "width": 30,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": -0.5
+      },
+      "static": true,
+      "friction": 0.5
+    },
+    {
+      "id": "wallL",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 30
+      },
+      "position": {
+        "x": -11,
+        "y": 15
+      },
+      "static": true,
+      "friction": 0.5
+    },
+    {
+      "id": "wallR",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 30
+      },
+      "position": {
+        "x": 11,
+        "y": 15
+      },
+      "static": true,
+      "friction": 0.5
+    },
+    {
+      "id": "s0",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -9.5,
+        "y": 1
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s1",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -8.5,
+        "y": 1
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s2",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -7.5,
+        "y": 1
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s3",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -6.5,
+        "y": 1
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s4",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -5.5,
+        "y": 1
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s5",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -4.5,
+        "y": 1
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s6",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -3.5,
+        "y": 1
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s7",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -2.5,
+        "y": 1
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s8",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -1.5,
+        "y": 1
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s9",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -0.5,
+        "y": 1
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s10",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 0.5,
+        "y": 1
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s11",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 1.5,
+        "y": 1
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s12",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 2.5,
+        "y": 1
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s13",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 3.5,
+        "y": 1
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s14",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 4.5,
+        "y": 1
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s15",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 5.5,
+        "y": 1
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s16",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 6.5,
+        "y": 1
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s17",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 7.5,
+        "y": 1
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s18",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 8.5,
+        "y": 1
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s19",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 9.5,
+        "y": 1
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s20",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -9.5,
+        "y": 1.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s21",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -8.5,
+        "y": 1.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s22",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -7.5,
+        "y": 1.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s23",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -6.5,
+        "y": 1.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s24",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -5.5,
+        "y": 1.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s25",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -4.5,
+        "y": 1.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s26",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -3.5,
+        "y": 1.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s27",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -2.5,
+        "y": 1.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s28",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -1.5,
+        "y": 1.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s29",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -0.5,
+        "y": 1.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s30",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 0.5,
+        "y": 1.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s31",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 1.5,
+        "y": 1.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s32",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 2.5,
+        "y": 1.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s33",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 3.5,
+        "y": 1.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s34",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 4.5,
+        "y": 1.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s35",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 5.5,
+        "y": 1.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s36",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 6.5,
+        "y": 1.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s37",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 7.5,
+        "y": 1.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s38",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 8.5,
+        "y": 1.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s39",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 9.5,
+        "y": 1.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s40",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -9.5,
+        "y": 2.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s41",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -8.5,
+        "y": 2.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s42",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -7.5,
+        "y": 2.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s43",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -6.5,
+        "y": 2.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s44",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -5.5,
+        "y": 2.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s45",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -4.5,
+        "y": 2.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s46",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -3.5,
+        "y": 2.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s47",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -2.5,
+        "y": 2.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s48",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -1.5,
+        "y": 2.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s49",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -0.5,
+        "y": 2.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s50",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 0.5,
+        "y": 2.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s51",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 1.5,
+        "y": 2.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s52",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 2.5,
+        "y": 2.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s53",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 3.5,
+        "y": 2.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s54",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 4.5,
+        "y": 2.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s55",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 5.5,
+        "y": 2.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s56",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 6.5,
+        "y": 2.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s57",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 7.5,
+        "y": 2.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s58",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 8.5,
+        "y": 2.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s59",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 9.5,
+        "y": 2.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s60",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -9.5,
+        "y": 2.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s61",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -8.5,
+        "y": 2.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s62",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -7.5,
+        "y": 2.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s63",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -6.5,
+        "y": 2.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s64",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -5.5,
+        "y": 2.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s65",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -4.5,
+        "y": 2.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s66",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -3.5,
+        "y": 2.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s67",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -2.5,
+        "y": 2.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s68",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -1.5,
+        "y": 2.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s69",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -0.5,
+        "y": 2.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s70",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 0.5,
+        "y": 2.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s71",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 1.5,
+        "y": 2.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s72",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 2.5,
+        "y": 2.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s73",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 3.5,
+        "y": 2.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s74",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 4.5,
+        "y": 2.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s75",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 5.5,
+        "y": 2.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s76",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 6.5,
+        "y": 2.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s77",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 7.5,
+        "y": 2.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s78",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 8.5,
+        "y": 2.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s79",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 9.5,
+        "y": 2.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s80",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -9.5,
+        "y": 3.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s81",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -8.5,
+        "y": 3.4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s82",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -7.5,
+        "y": 3.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s83",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -6.5,
+        "y": 3.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s84",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -5.5,
+        "y": 3.4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s85",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -4.5,
+        "y": 3.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s86",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -3.5,
+        "y": 3.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s87",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -2.5,
+        "y": 3.4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s88",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -1.5,
+        "y": 3.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s89",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -0.5,
+        "y": 3.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s90",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 0.5,
+        "y": 3.4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s91",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 1.5,
+        "y": 3.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s92",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 2.5,
+        "y": 3.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s93",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 3.5,
+        "y": 3.4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s94",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 4.5,
+        "y": 3.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s95",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 5.5,
+        "y": 3.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s96",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 6.5,
+        "y": 3.4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s97",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 7.5,
+        "y": 3.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s98",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 8.5,
+        "y": 3.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s99",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 9.5,
+        "y": 3.4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s100",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -9.5,
+        "y": 4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s101",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -8.5,
+        "y": 4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s102",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -7.5,
+        "y": 4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s103",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -6.5,
+        "y": 4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s104",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -5.5,
+        "y": 4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s105",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -4.5,
+        "y": 4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s106",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -3.5,
+        "y": 4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s107",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -2.5,
+        "y": 4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s108",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -1.5,
+        "y": 4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s109",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -0.5,
+        "y": 4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s110",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 0.5,
+        "y": 4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s111",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 1.5,
+        "y": 4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s112",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 2.5,
+        "y": 4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s113",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 3.5,
+        "y": 4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s114",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 4.5,
+        "y": 4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s115",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 5.5,
+        "y": 4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s116",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 6.5,
+        "y": 4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s117",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 7.5,
+        "y": 4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s118",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 8.5,
+        "y": 4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s119",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 9.5,
+        "y": 4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s120",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -9.5,
+        "y": 4.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s121",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -8.5,
+        "y": 4.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s122",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -7.5,
+        "y": 4.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s123",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -6.5,
+        "y": 4.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s124",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -5.5,
+        "y": 4.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s125",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -4.5,
+        "y": 4.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s126",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -3.5,
+        "y": 4.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s127",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -2.5,
+        "y": 4.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s128",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -1.5,
+        "y": 4.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s129",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -0.5,
+        "y": 4.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s130",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 0.5,
+        "y": 4.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s131",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 1.5,
+        "y": 4.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s132",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 2.5,
+        "y": 4.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s133",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 3.5,
+        "y": 4.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s134",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 4.5,
+        "y": 4.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s135",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 5.5,
+        "y": 4.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s136",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 6.5,
+        "y": 4.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s137",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 7.5,
+        "y": 4.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s138",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 8.5,
+        "y": 4.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s139",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 9.5,
+        "y": 4.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s140",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -9.5,
+        "y": 5.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s141",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -8.5,
+        "y": 5.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s142",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -7.5,
+        "y": 5.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s143",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -6.5,
+        "y": 5.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s144",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -5.5,
+        "y": 5.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s145",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -4.5,
+        "y": 5.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s146",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -3.5,
+        "y": 5.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s147",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -2.5,
+        "y": 5.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s148",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -1.5,
+        "y": 5.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s149",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -0.5,
+        "y": 5.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s150",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 0.5,
+        "y": 5.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s151",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 1.5,
+        "y": 5.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s152",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 2.5,
+        "y": 5.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s153",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 3.5,
+        "y": 5.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s154",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 4.5,
+        "y": 5.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s155",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 5.5,
+        "y": 5.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s156",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 6.5,
+        "y": 5.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s157",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 7.5,
+        "y": 5.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s158",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 8.5,
+        "y": 5.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s159",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 9.5,
+        "y": 5.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s160",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -9.5,
+        "y": 5.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s161",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -8.5,
+        "y": 5.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s162",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -7.5,
+        "y": 5.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s163",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -6.5,
+        "y": 5.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s164",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -5.5,
+        "y": 5.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s165",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -4.5,
+        "y": 5.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s166",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -3.5,
+        "y": 5.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s167",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -2.5,
+        "y": 5.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s168",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -1.5,
+        "y": 5.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s169",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -0.5,
+        "y": 5.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s170",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 0.5,
+        "y": 5.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s171",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 1.5,
+        "y": 5.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s172",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 2.5,
+        "y": 5.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s173",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 3.5,
+        "y": 5.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s174",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 4.5,
+        "y": 5.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s175",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 5.5,
+        "y": 5.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s176",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 6.5,
+        "y": 5.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s177",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 7.5,
+        "y": 5.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s178",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 8.5,
+        "y": 5.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s179",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 9.5,
+        "y": 5.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s180",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -9.5,
+        "y": 6.3999999999999995
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s181",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -8.5,
+        "y": 6.3999999999999995
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s182",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -7.5,
+        "y": 6.3999999999999995
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s183",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -6.5,
+        "y": 6.3999999999999995
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s184",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -5.5,
+        "y": 6.3999999999999995
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s185",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -4.5,
+        "y": 6.3999999999999995
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s186",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -3.5,
+        "y": 6.3999999999999995
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s187",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -2.5,
+        "y": 6.3999999999999995
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s188",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -1.5,
+        "y": 6.3999999999999995
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s189",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -0.5,
+        "y": 6.3999999999999995
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s190",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 0.5,
+        "y": 6.3999999999999995
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s191",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 1.5,
+        "y": 6.3999999999999995
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s192",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 2.5,
+        "y": 6.3999999999999995
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s193",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 3.5,
+        "y": 6.3999999999999995
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s194",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 4.5,
+        "y": 6.3999999999999995
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s195",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 5.5,
+        "y": 6.3999999999999995
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s196",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 6.5,
+        "y": 6.3999999999999995
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s197",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 7.5,
+        "y": 6.3999999999999995
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s198",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 8.5,
+        "y": 6.3999999999999995
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s199",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 9.5,
+        "y": 6.3999999999999995
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s200",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -9.5,
+        "y": 7
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s201",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -8.5,
+        "y": 7
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s202",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -7.5,
+        "y": 7
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s203",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -6.5,
+        "y": 7
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s204",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -5.5,
+        "y": 7
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s205",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -4.5,
+        "y": 7
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s206",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -3.5,
+        "y": 7
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s207",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -2.5,
+        "y": 7
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s208",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -1.5,
+        "y": 7
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s209",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -0.5,
+        "y": 7
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s210",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 0.5,
+        "y": 7
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s211",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 1.5,
+        "y": 7
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s212",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 2.5,
+        "y": 7
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s213",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 3.5,
+        "y": 7
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s214",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 4.5,
+        "y": 7
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s215",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 5.5,
+        "y": 7
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s216",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 6.5,
+        "y": 7
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s217",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 7.5,
+        "y": 7
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s218",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 8.5,
+        "y": 7
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s219",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 9.5,
+        "y": 7
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s220",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -9.5,
+        "y": 7.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s221",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -8.5,
+        "y": 7.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s222",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -7.5,
+        "y": 7.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s223",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -6.5,
+        "y": 7.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s224",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -5.5,
+        "y": 7.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s225",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -4.5,
+        "y": 7.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s226",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -3.5,
+        "y": 7.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s227",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -2.5,
+        "y": 7.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s228",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -1.5,
+        "y": 7.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s229",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -0.5,
+        "y": 7.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s230",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 0.5,
+        "y": 7.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s231",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 1.5,
+        "y": 7.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s232",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 2.5,
+        "y": 7.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s233",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 3.5,
+        "y": 7.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s234",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 4.5,
+        "y": 7.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s235",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 5.5,
+        "y": 7.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s236",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 6.5,
+        "y": 7.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s237",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 7.5,
+        "y": 7.6
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s238",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 8.5,
+        "y": 7.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s239",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 9.5,
+        "y": 7.6
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s240",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -9.5,
+        "y": 8.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s241",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -8.5,
+        "y": 8.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s242",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -7.5,
+        "y": 8.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s243",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -6.5,
+        "y": 8.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s244",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -5.5,
+        "y": 8.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s245",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -4.5,
+        "y": 8.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s246",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -3.5,
+        "y": 8.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s247",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -2.5,
+        "y": 8.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s248",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -1.5,
+        "y": 8.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s249",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -0.5,
+        "y": 8.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s250",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 0.5,
+        "y": 8.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s251",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 1.5,
+        "y": 8.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s252",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 2.5,
+        "y": 8.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s253",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 3.5,
+        "y": 8.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s254",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 4.5,
+        "y": 8.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s255",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 5.5,
+        "y": 8.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s256",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 6.5,
+        "y": 8.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s257",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 7.5,
+        "y": 8.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s258",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 8.5,
+        "y": 8.2
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s259",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 9.5,
+        "y": 8.2
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s260",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -9.5,
+        "y": 8.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s261",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -8.5,
+        "y": 8.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s262",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -7.5,
+        "y": 8.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s263",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -6.5,
+        "y": 8.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s264",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -5.5,
+        "y": 8.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s265",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -4.5,
+        "y": 8.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s266",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -3.5,
+        "y": 8.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s267",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -2.5,
+        "y": 8.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s268",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -1.5,
+        "y": 8.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s269",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -0.5,
+        "y": 8.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s270",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 0.5,
+        "y": 8.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s271",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 1.5,
+        "y": 8.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s272",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 2.5,
+        "y": 8.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s273",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 3.5,
+        "y": 8.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s274",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 4.5,
+        "y": 8.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s275",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 5.5,
+        "y": 8.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s276",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 6.5,
+        "y": 8.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s277",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 7.5,
+        "y": 8.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s278",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 8.5,
+        "y": 8.8
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s279",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 9.5,
+        "y": 8.8
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s280",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -9.5,
+        "y": 9.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s281",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -8.5,
+        "y": 9.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s282",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -7.5,
+        "y": 9.4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s283",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -6.5,
+        "y": 9.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s284",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -5.5,
+        "y": 9.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s285",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -4.5,
+        "y": 9.4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s286",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -3.5,
+        "y": 9.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s287",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -2.5,
+        "y": 9.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s288",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -1.5,
+        "y": 9.4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s289",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": -0.5,
+        "y": 9.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s290",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 0.5,
+        "y": 9.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s291",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 1.5,
+        "y": 9.4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s292",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 2.5,
+        "y": 9.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s293",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 3.5,
+        "y": 9.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s294",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 4.5,
+        "y": 9.4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s295",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 5.5,
+        "y": 9.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s296",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 6.5,
+        "y": 9.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s297",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 7.5,
+        "y": 9.4
+      },
+      "material": "rubber",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s298",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 8.5,
+        "y": 9.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "s299",
+      "shape": {
+        "kind": "box",
+        "width": 0.45,
+        "height": 0.45
+      },
+      "position": {
+        "x": 9.5,
+        "y": 9.4
+      },
+      "material": "stone",
+      "tags": [
+        "grain"
+      ]
+    }
+  ],
+  "fields": [],
+  "joints": [],
+  "rules": []
+}

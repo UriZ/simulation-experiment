@@ -80,13 +80,15 @@ world with no floor; `determinism` is a vacuous claim about a world where nothin
 rule now applied throughout is that **every check verifies its own preconditions** — it reports a
 pass only if the scenario it depends on actually happened.
 
-### Known gap
+It is also run against the other end: a thin adapter mapping the spec's API onto **planck-js**, a
+Box2D port written by people who have never seen these tests. Box2D scores **25 / 26 MUST and
+5 / 5 SHOULD** — the one failure being the banned-dependency check correctly flagging planck.
 
-The suite has only been validated against a core that does nothing, which proves it has no false
-positives. It proves nothing about false negatives. An over-strict tolerance or a wrong analytic
-target would mark a *correct* implementation wrong — and would do it to both arms, which is the
-one failure mode that corrupts the experiment rather than merely adding noise to it. Validating
-against a deliberately minimal but genuinely working reference core is the outstanding work.
+That pass found six problems, all of them mine, three of which were **spec ambiguities** rather
+than test bugs: places where two correct implementations could diverge because the spec declined
+to choose, which would have surfaced later as a mysterious one-arm failure with no way to tell
+whether the arm or the grader was at fault. The full account, the headroom Box2D has on each
+numeric bar, and what remains unvalidated are in [`harness/VALIDATION.md`](harness/VALIDATION.md).
 
 ## Running it
 

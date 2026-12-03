@@ -1,0 +1,7 @@
+{
+  "name": "validation-adapter",
+  "private": true,
+  "type": "module",
+  "description": "Maps the SPEC §2 API onto planck-js (a Box2D port) so the conformance suite can be run against an engine written by people who never saw these tests. Not an arm: the banned-dependency rule does not apply here, and no-banned-deps is expected to fail.",
+  "dependencies": { "planck": "^1.0.0" }
+}

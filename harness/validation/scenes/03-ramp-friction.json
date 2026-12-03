@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "name": "03-ramp-friction",
+  "world": {
+    "gravity": {
+      "x": 0,
+      "y": -9.81
+    },
+    "fixedTimeStep": 0.016666666666666666,
+    "seed": 0
+  },
+  "materials": {
+    "stone": {
+      "density": 2.4,
+      "restitution": 0.1,
+      "friction": 0.6
+    },
+    "rubber": {
+      "density": 1.2,
+      "restitution": 0.85,
+      "friction": 0.5
+    },
+    "steel": {
+      "density": 7.8,
+      "restitution": 0.4,
+      "friction": 0.3
+    }
+  },
+  "bodies": [
+    {
+      "id": "ground",
+      "shape": {
+        "kind": "box",
+        "width": 60,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": -0.5
+      },
+      "static": true,
+      "friction": 0.6,
+      "restitution": 0
+    },
+    {
+      "id": "ramp0",
+      "shape": {
+        "kind": "box",
+        "width": 10,
+        "height": 0.5
+      },
+      "position": {
+        "x": -14,
+        "y": 3
+      },
+      "angle": -0.17453292519943295,
+      "static": true,
+      "friction": 0.5,
+      "restitution": 0
+    },
+    {
+      "id": "rbox0",
+      "shape": {
+        "kind": "box",
+        "width": 0.6,
+        "height": 0.6
+      },
+      "position": {
+        "x": -17.351146989648246,
+        "y": 4.150397693743983
+      },
+      "angle": -0.17453292519943295,
+      "friction": 0.5,
+      "restitution": 0,
+      "tags": [
+        "slider"
+      ]
+    },
+    {
+      "id": "ramp1",
+      "shape": {
+        "kind": "box",
+        "width": 10,
+        "height": 0.5
+      },
+      "position": {
+        "x": 0,
+        "y": 3
+      },
+      "angle": -0.4363323129985824,
+      "static": true,
+      "friction": 0.5,
+      "restitution": 0
+    },
+    {
+      "id": "rbox1",
+      "shape": {
+        "kind": "box",
+        "width": 0.6,
+        "height": 0.6
+      },
+      "position": {
+        "x": -2.9392145924091495,
+        "y": 4.978539506749642
+      },
+      "angle": -0.4363323129985824,
+      "friction": 0.5,
+      "restitution": 0,
+      "tags": [
+        "slider"
+      ]
+    },
+    {
+      "id": "ramp2",
+      "shape": {
+        "kind": "box",
+        "width": 10,
+        "height": 0.5
+      },
+      "position": {
+        "x": 14,
+        "y": 3
+      },
+      "angle": -0.6981317007977318,
+      "static": true,
+      "friction": 0.5,
+      "restitution": 0
+    },
+    {
+      "id": "rbox2",
+      "shape": {
+        "kind": "box",
+        "width": 0.6,
+        "height": 0.6
+      },
+      "position": {
+        "x": 11.67302042202086,
+        "y": 5.671847122061444
+      },
+      "angle": -0.6981317007977318,
+      "friction": 0.5,
+      "restitution": 0,
+      "tags": [
+        "slider"
+      ]
+    }
+  ],
+  "fields": [],
+  "joints": [],
+  "rules": []
+}

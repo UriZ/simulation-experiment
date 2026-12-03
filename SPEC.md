@@ -103,8 +103,12 @@ export type FieldDesc =
 export type JointDesc =
   | { kind: 'distance'; a: string; b: string | null; anchorA?: Vec2; anchorB?: Vec2
       length?: number; stiffness?: number; damping?: number }             // b: null => world
+      // stiffness is in Hz (oscillation frequency) and damping is a ratio where 1 is critical.
+      // Omitting stiffness means a rigid joint.
   | { kind: 'revolute'; a: string; b: string | null; anchor: Vec2
       motorSpeed?: number; maxMotorTorque?: number; limits?: [number, number] }
+      // motorSpeed and limits describe `a` relative to `b`, positive counter-clockwise.
+      // Joint anchors are given in world coordinates as of the moment the joint is created.
 
 export type RuleAction =
   | { do: 'destroy';       target: 'a' | 'b' }

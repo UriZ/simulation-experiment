@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "name": "05-newtons-cradle",
+  "world": {
+    "gravity": {
+      "x": 0,
+      "y": -9.81
+    },
+    "fixedTimeStep": 0.016666666666666666,
+    "seed": 0
+  },
+  "materials": {
+    "stone": {
+      "density": 2.4,
+      "restitution": 0.1,
+      "friction": 0.6
+    },
+    "rubber": {
+      "density": 1.2,
+      "restitution": 0.85,
+      "friction": 0.5
+    },
+    "steel": {
+      "density": 7.8,
+      "restitution": 0.4,
+      "friction": 0.3
+    }
+  },
+  "bodies": [
+    {
+      "id": "ground",
+      "shape": {
+        "kind": "box",
+        "width": 60,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": -0.5
+      },
+      "static": true,
+      "friction": 0.6,
+      "restitution": 0
+    },
+    {
+      "id": "c0",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.5
+      },
+      "position": {
+        "x": -5.133307638509933,
+        "y": 3.5135601269173424
+      },
+      "density": 1,
+      "restitution": 1,
+      "friction": 0,
+      "tags": [
+        "ball"
+      ]
+    },
+    {
+      "id": "c1",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.5
+      },
+      "position": {
+        "x": -1,
+        "y": 2
+      },
+      "density": 1,
+      "restitution": 1,
+      "friction": 0,
+      "tags": [
+        "ball"
+      ]
+    },
+    {
+      "id": "c2",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.5
+      },
+      "position": {
+        "x": 0,
+        "y": 2
+      },
+      "density": 1,
+      "restitution": 1,
+      "friction": 0,
+      "tags": [
+        "ball"
+      ]
+    },
+    {
+      "id": "c3",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.5
+      },
+      "position": {
+        "x": 1,
+        "y": 2
+      },
+      "density": 1,
+      "restitution": 1,
+      "friction": 0,
+      "tags": [
+        "ball"
+      ]
+    },
+    {
+      "id": "c4",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.5
+      },
+      "position": {
+        "x": 2,
+        "y": 2
+      },
+      "density": 1,
+      "restitution": 1,
+      "friction": 0,
+      "tags": [
+        "ball"
+      ]
+    }
+  ],
+  "fields": [],
+  "joints": [
+    {
+      "kind": "distance",
+      "a": "c0",
+      "b": null,
+      "anchorB": {
+        "x": -2,
+        "y": 6
+      },
+      "length": 4
+    },
+    {
+      "kind": "distance",
+      "a": "c1",
+      "b": null,
+      "anchorB": {
+        "x": -1,
+        "y": 6
+      },
+      "length": 4
+    },
+    {
+      "kind": "distance",
+      "a": "c2",
+      "b": null,
+      "anchorB": {
+        "x": 0,
+        "y": 6
+      },
+      "length": 4
+    },
+    {
+      "kind": "distance",
+      "a": "c3",
+      "b": null,
+      "anchorB": {
+        "x": 1,
+        "y": 6
+      },
+      "length": 4
+    },
+    {
+      "kind": "distance",
+      "a": "c4",
+      "b": null,
+      "anchorB": {
+        "x": 2,
+        "y": 6
+      },
+      "length": 4
+    }
+  ],
+  "rules": []
+}

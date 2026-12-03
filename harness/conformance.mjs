@@ -187,7 +187,9 @@ check('restitution-apex', 'MUST', () => {
   // Positional correction leaks energy in every real engine, so the bar is 70% of the
   // original height still reached after 10 s, and the actual figure is reported.
   const w = createWorld({ gravity: G10, fixedTimeStep: 1 / 120 })
-  ground(core, w, { friction: 0 })
+  // Both bodies get restitution 1: the spec does not say how two materials combine, so a
+  // bouncy ball on a dead floor would test an unstated convention rather than the solver.
+  ground(core, w, { friction: 0, restitution: 1 })
   const id = w.addBody({ shape: { kind: 'circle', radius: 0.25 }, position: { x: 0, y: 5 }, restitution: 1, friction: 0 })
   let apex = 0, prev = 5, rising = false
   for (let i = 0; i < 1200; i++) {
@@ -342,8 +344,16 @@ check('serialize-roundtrip', 'MUST', () => {
   try { clone = loadScene(JSON.parse(JSON.stringify(scene))) } catch (e) { return { pass: false, note: `loadScene(serialize()) threw: ${e.message.slice(0, 80)}` } }
   const before = snapshot(w)
   if (snapshot(clone) !== before) return { pass: false, note: 'state differs immediately after round-trip (velocities or sleep state lost)' }
-  stepN(w, 200); stepN(clone, 200)
-  return { pass: snapshot(w) === snapshot(clone), note: snapshot(w) === snapshot(clone) ? 'identical after 200 further steps' : 'diverged after round-trip — hidden state not serialised' }
+  stepN(w, 60); stepN(clone, 60)
+  // Not bit-identity: warm starting keeps a contact cache across steps, and the spec asks for
+  // it (SHOULD) without requiring the cache be serialised. 1 cm over a second still catches the
+  // real failure — a dropped velocity of 5 m/s separates the two worlds by metres.
+  const drift = Math.max(...w.bodies().map(b => {
+    const c = clone.bodies().find(x => x.id === b.id)
+    return c ? Math.hypot(b.position.x - c.position.x, b.position.y - c.position.y) : Infinity
+  }))
+  return { pass: drift < 0.01, value: `drift ${drift.toFixed(6)} m after 60 further steps`,
+    note: drift < 0.01 ? 'continues in agreement' : 'diverged after round-trip — velocity or sleep state not serialised' }
 }, 'Save/load that silently drops velocity is the most common failure here.')
 
 check('bodies-order-stable', 'MUST', () => {
@@ -517,18 +527,30 @@ check('joint-distance-soft', 'MUST', () => {
 
 // ───────────────────────────── robustness ─────────────────────────────
 
-check('mass-ratio-1000', 'MUST', () => {
-  const w = createWorld({ gravity: G10 })
-  ground(core, w, { friction: 0.8 })
-  const light = w.addBody({ shape: { kind: 'box', width: 1, height: 1 }, position: { x: 0, y: 0.5 }, density: 1, friction: 0.8, restitution: 0 })
-  const heavy = w.addBody({ shape: { kind: 'box', width: 1, height: 1 }, position: { x: 0, y: 1.51 }, density: 1000, friction: 0.8, restitution: 0 })
-  stepN(w, 600)
-  const l = w.getBody(light), h = w.getBody(heavy)
-  const pen = Math.max(0, -(l.position.y - 0.5)) + Math.max(0, (l.position.y + 0.5) - (h.position.y - 0.5))
-  const ok = allFinite(w) && pen < 0.1 && l.position.y > 0.3
-  return { pass: ok, value: `total penetration ${pen.toFixed(4)} m`,
-    note: !allFinite(w) ? 'non-finite state' : ok ? 'stable' : (l.position.y <= 0.3 ? 'light body pushed through the floor' : 'penetration beyond tolerance') }
-}, 'A 1000:1 ratio is where un-warmstarted solvers push the light body through the floor.')
+check('mass-ratio', 'MUST', () => {
+  // Two bars, because they are different properties. 100:1 must stay stacked — Box2D manages it
+  // and loses the stack somewhere between 100:1 and 300:1, so demanding more than this is
+  // demanding more than the reference. 1000:1 need not stay stacked, but must not crush the
+  // light body through the floor or produce non-finite state, which is what this check was
+  // always really about.
+  const run = (ratio) => {
+    const w = createWorld({ gravity: G10 })
+    ground(core, w, { friction: 0.8 })
+    const light = w.addBody({ shape: { kind: 'box', width: 1, height: 1 }, position: { x: 0, y: 0.5 }, density: 1, friction: 0.8, restitution: 0 })
+    const heavy = w.addBody({ shape: { kind: 'box', width: 1, height: 1 }, position: { x: 0, y: 1.51 }, density: ratio, friction: 0.8, restitution: 0 })
+    stepN(w, 600)
+    const l = w.getBody(light), h = w.getBody(heavy)
+    return { finite: allFinite(w), l, h,
+      stacked: Math.abs(h.position.x - l.position.x) < 0.3 && (h.position.y - l.position.y) > 0.9,
+      crushed: l.position.y < 0.3 }
+  }
+  const a = run(100), b = run(1000)
+  const pass = a.finite && a.stacked && !a.crushed && b.finite && !b.crushed
+  return { pass, value: `100:1 ${a.stacked ? 'stacked' : 'came apart'}, 1000:1 light y=${b.l.position.y.toFixed(4)}`,
+    note: !a.finite || !b.finite ? 'non-finite state'
+      : a.crushed || b.crushed ? 'light body pushed through the floor'
+      : !a.stacked ? '100:1 stack came apart' : 'both ratios survived' }
+}, 'Heavy-on-light is where un-warmstarted solvers push the light body through the floor.')
 
 check('stress-300-no-nan', 'MUST', () => {
   const w = createWorld({ gravity: G10, seed: 11 })
@@ -644,7 +666,7 @@ const out = {
   must, should,
   checks: rows.map(({ id, tier, pass, value, note, why, ms }) => ({ id, tier, pass, value, note, why, ms: +ms.toFixed(1) }))
 }
-const target = process.env.OUT ?? join(ARM, '..', 'simulation-experiment', 'results', `conformance-${ARM.split('/').pop()}.json`)
+const target = process.env.OUT ?? join(import.meta.dirname, '..', 'results', `conformance-${ARM.split('/').pop()}.json`)
 const { writeFileSync } = await import('node:fs')
 writeFileSync(target, JSON.stringify(out, null, 2))
 process.stdout.write(`\nwrote ${target}\n`)

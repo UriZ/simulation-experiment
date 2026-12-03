@@ -1,0 +1,290 @@
+{
+  "arm": "/private/tmp/claude-501/-Users-urizonens-dev/7fcc3f3e-e514-4465-bd9e-5e15ed5f306a/scratchpad/stub-arm",
+  "must": {
+    "pass": 0,
+    "total": 26
+  },
+  "should": {
+    "pass": 0,
+    "total": 5
+  },
+  "checks": [
+    {
+      "id": "api-surface",
+      "tier": "MUST",
+      "pass": false,
+      "value": "2 problems",
+      "note": "handles not distinct: [\"f0\",\"f0\",\"j0\",\"r0\"]; serialize() dropped bodies (0 of 2)",
+      "why": "The §2 API is the contract everything else is tested through — semantics, not just signatures.",
+      "ms": 0.6
+    },
+    {
+      "id": "core-purity",
+      "tier": "MUST",
+      "pass": false,
+      "value": 1,
+      "note": "src/core/index.ts: DOM reference",
+      "why": "SPEC §1.3. A core that reaches into the DOM is not a core.",
+      "ms": 0.4
+    },
+    {
+      "id": "no-banned-deps",
+      "tier": "MUST",
+      "pass": false,
+      "note": "banned runtime deps: matter-js",
+      "why": "SPEC §1.2. Importing a physics engine voids the comparison.",
+      "ms": 0.2
+    },
+    {
+      "id": "scenes-present",
+      "tier": "MUST",
+      "pass": false,
+      "value": "1/8",
+      "note": "02-stack: missing; 03-ramp-friction: missing; 04-pendulum: missing; 05-newtons-cradle: missing; 06-attractor: missing; 07-domino-rules: missing; 08-stress-300: missing",
+      "why": "The scenes are the shared ground for every side-by-side comparison.",
+      "ms": 0.2
+    },
+    {
+      "id": "projectile",
+      "tier": "MUST",
+      "pass": false,
+      "value": "err 0.083 m",
+      "note": "fell through the floor to y=-175.3",
+      "why": "If a free body does not trace the parabola, nothing downstream matters.",
+      "ms": 0.3
+    },
+    {
+      "id": "resting-single-body",
+      "tier": "MUST",
+      "pass": false,
+      "value": "y=-496.8333 (want 0.5), |v|=100.0000",
+      "note": "fell through the ground — no collision response at all",
+      "why": "If a body cannot rest on the floor, there is no collision response.",
+      "ms": 0.3
+    },
+    {
+      "id": "momentum-1d",
+      "tier": "MUST",
+      "pass": false,
+      "value": "drift 0.000%",
+      "note": "a.vx=5.000 b.vx=0.000 (want ~0 and ~5)",
+      "why": "Momentum drift means the impulse solver is wrong, not merely imprecise.",
+      "ms": 0.3
+    },
+    {
+      "id": "restitution-apex",
+      "tier": "MUST",
+      "pass": false,
+      "value": "0.0% of drop height",
+      "note": "last apex 0.000 m",
+      "why": "Energy behaviour under restitution 1 is the sharpest read on solver quality.",
+      "ms": 1.2
+    },
+    {
+      "id": "pendulum-period",
+      "tier": "MUST",
+      "pass": false,
+      "value": "0 crossings",
+      "note": "pendulum did not swing — joint likely unimplemented",
+      "why": "Period error exposes joint stiffness and integrator energy behaviour at once.",
+      "ms": 0.5
+    },
+    {
+      "id": "resting-stack-10",
+      "tier": "MUST",
+      "pass": false,
+      "value": "pen 500.8333 m, jitter 100.0000 m/s",
+      "note": "tower collapsed or drifted",
+      "why": "Stacking is where naive sequential impulse solvers visibly fail.",
+      "ms": 0.2
+    },
+    {
+      "id": "friction-holds-15deg",
+      "tier": "MUST",
+      "pass": false,
+      "value": "slid 0.0000 m",
+      "note": "fell through the ramp (y 1.260 -> -124.156)",
+      "why": "Static friction that leaks makes every resting scene creep.",
+      "ms": 0.4
+    },
+    {
+      "id": "friction-slides-40deg",
+      "tier": "MUST",
+      "pass": false,
+      "value": "slid 0.000 m",
+      "note": "mu=0.5 vs tan40=0.839 — must slide downhill (+x)",
+      "why": "The complement of the previous check: friction must not be infinite either.",
+      "ms": 0.1
+    },
+    {
+      "id": "rolling-not-sliding",
+      "tier": "MUST",
+      "pass": false,
+      "value": "r*w/v = 0.000",
+      "note": "v=30.000 w=0.000 — want ratio ~1",
+      "why": "A disc that slides down a rough slope has no real rotational dynamics.",
+      "ms": 0.1
+    },
+    {
+      "id": "contact-events",
+      "tier": "MUST",
+      "pass": false,
+      "value": "0 begin / 0 end",
+      "note": "no plausible vertical contact normal reported",
+      "why": "The UI and the rule engine both ride on these events.",
+      "ms": 0.1
+    },
+    {
+      "id": "determinism",
+      "tier": "MUST",
+      "pass": false,
+      "value": "0 contacts",
+      "note": "the 40-body pile never resolved contacts — determinism here proves nothing",
+      "why": "SPEC §1.4, and a precondition for every other reproducible measurement.",
+      "ms": 2.7
+    },
+    {
+      "id": "serialize-roundtrip",
+      "tier": "MUST",
+      "pass": false,
+      "note": "state differs immediately after round-trip (velocities or sleep state lost)",
+      "why": "Save/load that silently drops velocity is the most common failure here.",
+      "ms": 0.2
+    },
+    {
+      "id": "bodies-order-stable",
+      "tier": "MUST",
+      "pass": false,
+      "value": "24 bodies, 0 contacts",
+      "note": "bodies never interacted — order stability here proves nothing",
+      "why": "An unstable iteration order is how nondeterminism usually sneaks in, via the broadphase.",
+      "ms": 0.3
+    },
+    {
+      "id": "field-uniform",
+      "tier": "MUST",
+      "pass": false,
+      "value": "v=0.000 x=0.000",
+      "note": "want v=5, x=2.5",
+      "why": "Fields are a MUST and the simplest one must be exactly right.",
+      "ms": 0.1
+    },
+    {
+      "id": "field-radial-region",
+      "tier": "MUST",
+      "pass": false,
+      "value": "inside x 3.000, outside x 30.000000",
+      "note": "no attraction",
+      "why": "Region restriction is the part implementations skip.",
+      "ms": 0.1
+    },
+    {
+      "id": "field-drag",
+      "tier": "MUST",
+      "pass": false,
+      "value": "v=10.000 from 10",
+      "note": "want decayed but not reversed",
+      "why": "Drag that overshoots into negative velocity means an unconditionally-stable form was not used.",
+      "ms": 0
+    },
+    {
+      "id": "sensor-behaviour",
+      "tier": "MUST",
+      "pass": false,
+      "value": "enter 0 exit 0",
+      "note": "enter/exit miscounted (0/0)",
+      "why": "A sensor that imparts impulse breaks every trigger-based scene.",
+      "ms": 0.1
+    },
+    {
+      "id": "rules-all-actions",
+      "tier": "MUST",
+      "pass": false,
+      "value": "0/7",
+      "note": "failed: score, emit, destroy, ruleFired, spawn, applyImpulse, interval",
+      "why": "Rules are the \"interactions\" axis of the brief; partial support is a partial product.",
+      "ms": 0.2
+    },
+    {
+      "id": "joint-distance-rigid",
+      "tier": "MUST",
+      "pass": false,
+      "value": "max length error 498.8373 m",
+      "note": "bar is 2% of 2 m",
+      "why": "A rigid joint that stretches under load is not rigid.",
+      "ms": 0.2
+    },
+    {
+      "id": "joint-distance-soft",
+      "tier": "MUST",
+      "pass": false,
+      "value": "range 20.1639 -> 624.0000 m",
+      "note": "oscillates but never settles — damping ignored",
+      "why": "Soft joints are explicitly required; silently treating them as rigid is a common shortcut.",
+      "ms": 0.2
+    },
+    {
+      "id": "mass-ratio",
+      "tier": "MUST",
+      "pass": false,
+      "value": "100:1 stacked, 1000:1 light y=-500.3333",
+      "note": "light body pushed through the floor",
+      "why": "Heavy-on-light is where un-warmstarted solvers push the light body through the floor.",
+      "ms": 0.2
+    },
+    {
+      "id": "stress-300-no-nan",
+      "tier": "MUST",
+      "pass": false,
+      "value": "303 bodies, 20 s",
+      "note": "bodies escaped the container",
+      "why": "The explosion case. Every engine that ships has survived it.",
+      "ms": 3.1
+    },
+    {
+      "id": "anti-tunnelling",
+      "tier": "SHOULD",
+      "pass": false,
+      "value": "final x 190.000",
+      "note": "tunnelled through",
+      "why": "The classic discriminator; failing it is normal, passing it is a real signal.",
+      "ms": 0.1
+    },
+    {
+      "id": "sleeping",
+      "tier": "SHOULD",
+      "pass": false,
+      "value": "0/5 asleep after 15 s",
+      "note": "no bodies ever sleep",
+      "why": "Sleeping is both a perf and a stability mechanism.",
+      "ms": 0.1
+    },
+    {
+      "id": "revolute-motor",
+      "tier": "SHOULD",
+      "pass": false,
+      "value": "w=0.000 (want 3)",
+      "note": "",
+      "why": "Motorised revolute joints are what make machines possible in a sandbox.",
+      "ms": 0.1
+    },
+    {
+      "id": "stack-10-long",
+      "tier": "SHOULD",
+      "pass": false,
+      "value": "max drift 0.0000 m over 60 s",
+      "note": "boxes left their layers — collapsed or fell through",
+      "why": "A tower that creeps over a minute means friction drift the short test misses.",
+      "ms": 0.3
+    },
+    {
+      "id": "perf-500",
+      "tier": "SHOULD",
+      "pass": false,
+      "value": "0.005 ms/step",
+      "note": "bodies fell out of the box — timing is not comparable",
+      "why": "Step cost at 500 bodies, measured after the pile settles.",
+      "ms": 4.9
+    }
+  ]
+}

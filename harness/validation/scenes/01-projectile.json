@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "name": "01-projectile",
+  "world": {
+    "gravity": {
+      "x": 0,
+      "y": -9.81
+    },
+    "fixedTimeStep": 0.016666666666666666,
+    "seed": 0
+  },
+  "materials": {
+    "stone": {
+      "density": 2.4,
+      "restitution": 0.1,
+      "friction": 0.6
+    },
+    "rubber": {
+      "density": 1.2,
+      "restitution": 0.85,
+      "friction": 0.5
+    },
+    "steel": {
+      "density": 7.8,
+      "restitution": 0.4,
+      "friction": 0.3
+    }
+  },
+  "bodies": [
+    {
+      "id": "ground",
+      "shape": {
+        "kind": "box",
+        "width": 60,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": -0.5
+      },
+      "static": true,
+      "friction": 0.6,
+      "restitution": 0
+    },
+    {
+      "id": "ball",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.3
+      },
+      "position": {
+        "x": -8,
+        "y": 1
+      },
+      "velocity": {
+        "x": 9,
+        "y": 9
+      },
+      "material": "rubber",
+      "tags": [
+        "ball"
+      ]
+    }
+  ],
+  "fields": [],
+  "joints": [],
+  "rules": []
+}
