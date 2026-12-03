@@ -23,13 +23,65 @@ const check = (id, tier, fn, why) => checks.push({ id, tier, fn, why })
 // ───────────────────────────── structural ─────────────────────────────
 
 check('api-surface', 'MUST', () => {
-  const missing = ['createWorld', 'loadScene'].filter(n => typeof core[n] !== 'function')
-  const w = createWorld()
-  const methods = ['addBody', 'removeBody', 'getBody', 'bodies', 'addField', 'addJoint',
-    'addRule', 'remove', 'step', 'on', 'score', 'serialize', 'stats']
-  missing.push(...methods.filter(m => typeof w[m] !== 'function'))
-  return { pass: missing.length === 0, note: missing.length ? `missing: ${missing.join(', ')}` : 'complete' }
-}, 'The §2 API is the contract everything else is tested through.')
+  // Every method must do its job, not merely be present: a core of thirteen no-ops has the
+  // whole surface and none of the semantics.
+  const fail = []
+  for (const n of ['createWorld', 'loadScene']) if (typeof core[n] !== 'function') fail.push(`${n} not exported`)
+  if (fail.length) return { pass: false, note: fail.join('; ') }
+
+  const w = createWorld({ gravity: G10 })
+  for (const m of ['addBody', 'removeBody', 'getBody', 'bodies', 'addField', 'addJoint',
+    'addRule', 'remove', 'step', 'on', 'score', 'serialize', 'stats']) {
+    if (typeof w[m] !== 'function') fail.push(`${m} missing`)
+  }
+  if (fail.length) return { pass: false, note: fail.join('; ') }
+
+  // addBody -> getBody -> removeBody
+  const id = w.addBody({ shape: { kind: 'circle', radius: 0.3 }, position: { x: 1, y: 2 }, tags: ['t'] })
+  if (typeof id !== 'string') fail.push('addBody did not return a string id')
+  const got = w.getBody(id)
+  if (!got) fail.push('getBody cannot find a body just added')
+  else {
+    if (Math.hypot(got.position.x - 1, got.position.y - 2) > 1e-9) fail.push('getBody returned the wrong position')
+    if (!Array.isArray(got.tags) || got.tags[0] !== 't') fail.push('tags not preserved')
+    if (!Number.isFinite(got.mass) || got.mass <= 0) fail.push('dynamic body has no finite positive mass')
+    if (!Number.isFinite(got.inertia) || got.inertia <= 0) fail.push('dynamic body has no finite positive inertia')
+  }
+  const sId = w.addBody({ shape: { kind: 'box', width: 1, height: 1 }, position: { x: 0, y: 0 }, static: true })
+  if (w.getBody(sId)?.mass !== Infinity) fail.push('static body mass is not Infinity')
+
+  // handles must be distinct, and remove() must accept them
+  const h = [w.addField({ kind: 'uniform', force: { x: 0, y: 0 } }),
+             w.addField({ kind: 'drag', linear: 0.1 }),
+             w.addJoint({ kind: 'distance', a: id, b: null, anchorB: { x: 1, y: 5 }, length: 3 }),
+             w.addRule({ when: { event: 'interval', everySeconds: 1 }, then: [{ do: 'score', amount: 1 }] })]
+  if (new Set(h).size !== 4) fail.push(`handles not distinct: ${JSON.stringify(h)}`)
+  try { h.forEach(x => w.remove(x)) } catch (e) { fail.push(`remove(handle) threw: ${e.message.slice(0, 40)}`) }
+
+  // on() must return a working unsubscribe
+  let hits = 0
+  const off = w.on('contactBegin', () => hits++)
+  if (typeof off !== 'function') fail.push('on() did not return an unsubscribe function')
+
+  // stats() must track steps
+  const s0 = w.stats()?.steps ?? -1
+  stepN(w, 10)
+  if ((w.stats()?.steps ?? -1) !== s0 + 10) fail.push('stats().steps does not count steps')
+  if (w.stats()?.bodyCount !== w.bodies().length) fail.push('stats().bodyCount disagrees with bodies()')
+
+  // serialize() must actually contain the world
+  const sc = w.serialize()
+  if (!sc || !Array.isArray(sc.bodies)) fail.push('serialize() has no bodies array')
+  else if (sc.bodies.length !== w.bodies().length) fail.push(`serialize() dropped bodies (${sc.bodies.length} of ${w.bodies().length})`)
+
+  // removeBody must remove
+  const before = w.bodies().length
+  w.removeBody(id)
+  if (w.bodies().length !== before - 1 || w.getBody(id)) fail.push('removeBody did not remove')
+
+  return { pass: fail.length === 0, value: fail.length ? `${fail.length} problems` : 'all methods behave',
+    note: fail.slice(0, 4).join('; ') }
+}, 'The §2 API is the contract everything else is tested through — semantics, not just signatures.')
 
 check('core-purity', 'MUST', () => {
   // Static scan: the core must not touch the DOM nor import from outside src/core.
@@ -89,10 +141,16 @@ check('projectile', 'MUST', () => {
   // dt=1/120; 0.3 m admits any first-order scheme at dt up to 1/30 and rejects a wrong one.
   const w = createWorld({ gravity: G10, fixedTimeStep: 1 / 120 })
   const id = w.addBody({ shape: { kind: 'circle', radius: 0.1 }, position: { x: 0, y: 0 }, velocity: { x: 10, y: 10 } })
+  ground(core, w, { friction: 0.5 })
   stepN(w, 240)
   const p = w.getBody(id).position
   const err = Math.hypot(p.x - 20, p.y - 0)
-  return { pass: err < 0.3, value: `err ${err.toFixed(3)} m`, note: `at (${p.x.toFixed(3)}, ${p.y.toFixed(3)}), want (20, 0)` }
+  // The parabola is the point, but a body that free-falls past the floor forever also traces one.
+  // This only asks that the floor exists; how well it settles is resting-single-body's business.
+  stepN(w, 600)
+  const landed = w.getBody(id).position.y > -0.5
+  return { pass: err < 0.3 && landed, value: `err ${err.toFixed(3)} m`,
+    note: !landed ? `fell through the floor to y=${w.getBody(id).position.y.toFixed(1)}` : `at (${p.x.toFixed(3)}, ${p.y.toFixed(3)}), want (20, 0)` }
 }, 'If a free body does not trace the parabola, nothing downstream matters.')
 
 check('resting-single-body', 'MUST', () => {
@@ -261,8 +319,15 @@ check('determinism', 'MUST', () => {
     return w
   }
   const a = build(), b = build()
+  let contacts = 0
+  a.on('contactBegin', () => contacts++)
   stepN(a, 600); stepN(b, 600)
-  return { pass: snapshot(a) === snapshot(b), note: snapshot(a) === snapshot(b) ? 'bit-identical after 600 steps' : 'diverged — nondeterminism in the step path' }
+  const identical = snapshot(a) === snapshot(b)
+  // Determinism over a world with no interactions is a vacuous claim: the pile must have piled.
+  const piled = a.bodies().every(bd => bd.position.y > -2) && contacts >= 20
+  return { pass: identical && piled, value: `${contacts} contacts`,
+    note: !piled ? 'the 40-body pile never resolved contacts — determinism here proves nothing'
+      : identical ? 'bit-identical after 600 steps of a contact-heavy pile' : 'diverged — nondeterminism in the step path' }
 }, 'SPEC §1.4, and a precondition for every other reproducible measurement.')
 
 check('serialize-roundtrip', 'MUST', () => {
@@ -282,16 +347,47 @@ check('serialize-roundtrip', 'MUST', () => {
 }, 'Save/load that silently drops velocity is the most common failure here.')
 
 check('bodies-order-stable', 'MUST', () => {
-  const w = createWorld({ gravity: G10 })
-  const ids = []
-  for (let i = 0; i < 20; i++) ids.push(w.addBody({ shape: { kind: 'circle', radius: 0.2 }, position: { x: i * 0.5, y: 1 } }))
+  // Unstable iteration order is how nondeterminism usually enters, and it enters through the
+  // broadphase — so the bodies must actually be interacting, and the set must churn mid-run.
+  const build = () => {
+    const w = createWorld({ gravity: G10, seed: 2 })
+    ground(core, w, { friction: 0.6 })
+    const ids = []
+    for (let i = 0; i < 24; i++) {
+      ids.push(w.addBody({ id: `x${i}`, shape: i % 2 ? { kind: 'box', width: 0.4, height: 0.4 } : { kind: 'circle', radius: 0.2 },
+        position: { x: (i % 6) * 0.42 - 1.05, y: 0.8 + Math.floor(i / 6) * 0.45 }, friction: 0.6, restitution: 0.2 }))
+    }
+    return { w, ids }
+  }
+  const { w, ids } = build()
+  let contacts = 0
+  w.on('contactBegin', () => contacts++)
+  stepN(w, 120)
   const o1 = w.bodies().map(b => b.id).join(',')
-  stepN(w, 100)
-  const o2 = w.bodies().map(b => b.id).join(',')
-  w.removeBody(ids[5])
-  const o3 = w.bodies().map(b => b.id)
-  return { pass: o1 === o2 && !o3.includes(ids[5]) && o3.length === 19, value: `${o3.length} after removal`, note: o1 === o2 ? 'order stable' : 'bodies() reorders between steps' }
-}, 'An unstable iteration order is how nondeterminism usually sneaks in.')
+  stepN(w, 1)
+  if (w.bodies().map(b => b.id).join(',') !== o1) return { pass: false, note: 'bodies() reorders between consecutive steps' }
+
+  // churn: remove three, add two, keep stepping
+  w.removeBody(ids[3]); w.removeBody(ids[11]); w.removeBody(ids[19])
+  const added = [w.addBody({ id: 'late1', shape: { kind: 'circle', radius: 0.2 }, position: { x: 0, y: 4 }, friction: 0.6 }),
+                 w.addBody({ id: 'late2', shape: { kind: 'box', width: 0.4, height: 0.4 }, position: { x: 0.3, y: 5 }, friction: 0.6 })]
+  stepN(w, 240)
+  const after = w.bodies().map(b => b.id)
+  const removedGone = ![ids[3], ids[11], ids[19]].some(i => after.includes(i))
+  const addedPresent = added.every(i => after.includes(i))
+  const countOk = after.length === 24 - 3 + 2 + 1              // +1 for the ground
+  const stable = w.bodies().map(b => b.id).join(',') === after.join(',')
+  const piled = w.bodies().every(b => b.position.y > -2) && contacts >= 10
+
+  return {
+    pass: removedGone && addedPresent && countOk && stable && piled,
+    value: `${after.length} bodies, ${contacts} contacts`,
+    note: !piled ? 'bodies never interacted — order stability here proves nothing'
+      : !countOk ? `body count wrong after churn (${after.length})`
+      : !removedGone ? 'removeBody left bodies behind' : !addedPresent ? 'bodies added mid-run are missing'
+      : !stable ? 'order unstable after churn' : 'order stable across steps and set churn'
+  }
+}, 'An unstable iteration order is how nondeterminism usually sneaks in, via the broadphase.')
 
 // ───────────────────────────── fields, sensors, rules ─────────────────────────────
 

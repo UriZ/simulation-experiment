@@ -85,9 +85,13 @@ node eval.mjs ../../sim-arm-a              # browser-driven -> results/eval-*.js
 Then pass 3, the judged evaluation: a fresh session per arm with `harness/judge-prompt.md`, then
 you with the same rubric. Full protocol and rubric in `harness/EVAL.md`.
 
-Calibration note: a stub core that only applies gravity and does no collision detection at all
-scores 4/26 MUST — `api-surface`, `projectile`, `determinism`, `bodies-order-stable`. Treat 4 as
-the floor, not 0.
+Calibration: a stub core that applies gravity and does no collision detection at all scores
+**0/26 MUST and 0/5 SHOULD**. Every check verifies its own preconditions — it reports a pass only
+if the scenario it needed actually happened — so nothing is credited to a core that does nothing.
+
+The complementary risk is untested: the suite has never been run against a *working* engine, so a
+systematically over-strict check would mark a correct implementation wrong, and would do it to
+both arms. Validating against a reference core is the remaining gap (see below).
 
 ## Scorecard
 
