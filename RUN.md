@@ -55,6 +55,11 @@ Known asymmetries, acknowledged rather than corrected:
   mean B gets more words of instruction, and some of B's advantage or disadvantage is the prompt
   itself rather than the factory.
 - **B is told to research first.** A is not. Also the treatment.
+- **B is no longer told what its factory must contain** — not a review gate, not a named charter
+  file, not a handoff format. Only that it must be real and legible afterwards. So whether it
+  invents a gate at all is now a result rather than a given, and two runs of arm B may produce
+  structurally different factories. That is the point, but it does make B's runs less comparable
+  to each other than A's are.
 - **A is confined to its own directory; B may read this machine.** B has to, in order to study
   existing factories. A has no comparable need, and letting it wander the filesystem risks it
   finding something that biases the build. The asymmetry is in B's favour and is deliberate.
@@ -112,6 +117,11 @@ Copy into `results/scorecard.md` and fill in.
 | wall-clock | | |
 | subagents spawned | | |
 | interventions required | | |
+| **Arm B's factory** (observations, not requirements) | | |
+| roles it invented | — | |
+| did it build a review gate of any kind? | — | |
+| did it revise the factory mid-run? | — | |
+| orchestrator wrote code itself? | — | |
 | **Correctness** | | |
 | MUST conformance | /26 | /26 |
 | SHOULD conformance | /5 | /5 |

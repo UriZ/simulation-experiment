@@ -30,38 +30,34 @@ is right for building a physics simulator with a visual front end — which may 
 smaller, or shaped quite differently from any of them. For each role you create, be able to say
 why that role exists and what would go wrong without it.
 
-## Step 2 — design and instantiate the factory
+## Step 2 — design and build your factory
 
-Build it as real, working infrastructure in this repo, not a description of one:
+Now design the team you think is right for this job, and build it.
 
-- Each specialist is a project subagent, defined as a markdown file under `.claude/agents/`
-  with its own system prompt, its own narrow scope, and only the tools that role needs.
-- A written charter — `FACTORY.md` — covering: the roster and why each role exists; the
-  pipeline, as the actual sequence of stages; the delegation rules, i.e. who may invoke whom
-  and who may never; the artifact handed over at each boundary and where it lives on disk;
-  the entry and exit criteria for every stage; what happens when a gate fails, including the
-  retry limit and what escalates to me.
-- At least one **independent review gate**: an agent that evaluates work it did not produce,
-  against the spec and against a written quality bar, and that can reject and return it.
-  No agent approves its own output.
-- Handoffs happen through files, not conversation, so that every stage's input is inspectable
-  and a stage can be re-run.
-- A log — append-only — of every delegation: which agent, what task, what came back, what the
-  gate decided. I will read this to understand how the work actually flowed.
+Everything about it is your call: which specialists exist and how many, what each one is
+responsible for, how work moves between them, how state is carried, what quality mechanisms it
+has and where they sit, what happens when something goes wrong. If you think a role in the
+factories you read is unnecessary here, leave it out. If you think the job needs something none of
+them have, add it.
 
-Decide the roster and the pipeline yourself. The only structural requirements are the five
-bullets above.
+Two requirements, and only two:
+
+- **It has to be real.** Working infrastructure in this repo that actually runs — specialists you
+  can genuinely invoke, not a document describing a team you then ignore.
+- **It has to be legible afterwards.** When this is over I want to understand what you built, why
+  you shaped it that way, and how the work actually flowed through it. Leave whatever record makes
+  that possible. The form is up to you.
 
 ## Step 3 — build the simulator through the factory
 
-Work the backlog through your pipeline. Your job in this session is **orchestration, not
-implementation**: plan, decompose, delegate, enforce the gates, integrate. Write code yourself
-only where a stage explicitly calls for it and no specialist fits — and record that as an
-exception in the log.
+Work through the spec using the thing you just built. Your job in this session is
+**orchestration, not implementation**: plan, decompose, delegate, integrate. Write code yourself
+only where no specialist fits, and note it when you do.
 
-If a stage keeps failing, or a role turns out to be wrong, fix the factory: amend the agent
-definition or the pipeline and say so in the log. Treat the factory as part of the deliverable
-and expect to revise it.
+If the factory turns out to be wrong — a role that does not earn its keep, a stage that keeps
+failing, a handoff that loses information — change it, and record what you changed and why. The
+factory is part of what you are delivering, and a design you never revised is more likely untested
+than correct.
 
 ## Ground rules
 
