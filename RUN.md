@@ -75,8 +75,8 @@ Known asymmetries, acknowledged rather than corrected:
 cd ../sim-arm-a && claude            # paste prompts/A-freeform.md as the first message
 ```
 
-For arm B, do not pre-install your plugin — B builds its own factory. It may read
-`~/dev/agentic-dev-team` for inspiration, which the prompt explicitly permits.
+For arm B, do not pre-install your plugin — B builds its own factory, and reads yours from
+GitHub as one reference among several.
 
 Record while it runs: start and end time, tokens in/out/cache, cost, number of subagents spawned,
 and every intervention you made with a one-line reason.
