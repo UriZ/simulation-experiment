@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img"
+     aria-label="simulation experiment: a physics sandbox, with a swinging pendulum, a bouncing ball, a stack of boxes and a body orbiting an attractor">
+  <style>
+    .t  { font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .bob, .rod { animation: swing 2.6s cubic-bezier(.37,0,.63,1) infinite alternate; transform-origin: 650px 104px; }
+    @keyframes swing { from { transform: rotate(-27deg) } to { transform: rotate(27deg) } }
+
+    /* Free fall is fast at the bottom and slow at the top, so the easing flips per keyframe. */
+    .ball { animation: bounce 1.9s infinite; }
+    @keyframes bounce {
+      0%   { transform: translateY(-104px); animation-timing-function: cubic-bezier(.33,0,.9,.4) }
+      34%  { transform: translateY(0);      animation-timing-function: cubic-bezier(.1,.6,.67,1) }
+      62%  { transform: translateY(-52px);  animation-timing-function: cubic-bezier(.33,0,.9,.4) }
+      82%  { transform: translateY(0);      animation-timing-function: cubic-bezier(.1,.6,.67,1) }
+      93%  { transform: translateY(-16px);  animation-timing-function: cubic-bezier(.33,0,.9,.4) }
+      100% { transform: translateY(0) }
+    }
+    .squash { animation: squash 1.9s infinite; transform-origin: 790px 248px; }
+    @keyframes squash {
+      0%,28%   { transform: scale(1,1) }
+      34%      { transform: scale(1.18,.82) }
+      40%,56%  { transform: scale(1,1) }
+      62%      { transform: scale(1,1) }
+      78%      { transform: scale(1.1,.9) }
+      84%,100% { transform: scale(1,1) }
+    }
+
+    .topple { animation: topple 5.2s ease-in-out infinite; transform-origin: 872px 176px; }
+    @keyframes topple {
+      0%,46%   { transform: rotate(0deg) }
+      62%      { transform: rotate(74deg) }
+      86%      { transform: rotate(74deg) }
+      94%,100% { transform: rotate(0deg) }
+    }
+
+    .orbit { animation: orbit 3.4s linear infinite; transform-origin: 1072px 158px; }
+    @keyframes orbit { to { transform: rotate(360deg) } }
+    .pulse { animation: pulse 3.4s ease-in-out infinite; transform-origin: 1072px 158px; }
+    @keyframes pulse { 0%,100% { opacity:.25 } 50% { opacity:.6 } }
+
+    .trail { animation: trail 1.9s infinite; }
+    @keyframes trail { 0%,24% { opacity:0 } 40% { opacity:.5 } 100% { opacity:0 } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bob, .rod, .ball, .squash, .topple, .orbit, .pulse, .trail { animation: none }
+    }
+  </style>
+
+  <rect width="1200" height="300" rx="16" fill="#0d1526"/>
+  <rect x=".75" y=".75" width="1198.5" height="298.5" rx="15.5" fill="none" stroke="#1e293b"/>
+  <g stroke="#152036" stroke-width="1">
+    <path d="M600 20V280M680 20V280M760 20V280M840 20V280M920 20V280M1000 20V280M1080 20V280M1160 20V280"/>
+    <path d="M600 60H1160M600 120H1160M600 180H1160M600 240H1160"/>
+  </g>
+
+  <text class="t" x="48" y="112" fill="#e8edf5" font-size="42" font-weight="600">simulation experiment</text>
+  <text class="t" x="48" y="150" fill="#8094b0" font-size="18">two approaches to agentic development,</text>
+  <text class="t" x="48" y="176" fill="#8094b0" font-size="18">one physics simulator, one hidden grader</text>
+  <g class="t" font-size="13" font-weight="600" letter-spacing="1.4">
+    <rect x="48" y="206" width="104" height="26" rx="13" fill="#16233d" stroke="#334155"/>
+    <text x="68" y="224" fill="#cbd5e1">FREE HAND</text>
+    <rect x="164" y="206" width="94" height="26" rx="13" fill="#1b1733" stroke="#4c3f7a"/>
+    <text x="184" y="224" fill="#c4b5fd">FACTORY</text>
+  </g>
+
+  <!-- ground -->
+  <path d="M600 248H1160" stroke="#3b4a63" stroke-width="2.5"/>
+
+  <!-- pendulum -->
+  <circle cx="650" cy="104" r="4" fill="#64748b"/>
+  <g>
+    <path class="rod" d="M650 104V204" stroke="#64748b" stroke-width="2"/>
+    <circle class="bob" cx="650" cy="204" r="13" fill="#16233d" stroke="#94a3b8" stroke-width="2"/>
+  </g>
+
+  <!-- bouncing ball -->
+  <g class="trail" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="3 4">
+    <path d="M790 144v88"/>
+  </g>
+  <g class="ball">
+    <g class="squash">
+      <circle cx="790" cy="234" r="14" fill="#2a1f4d" stroke="#a78bfa" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- box stack -->
+  <g fill="#16233d" stroke="#94a3b8" stroke-width="2">
+    <rect x="872" y="212" width="36" height="36" rx="3"/>
+    <rect x="872" y="176" width="36" height="36" rx="3"/>
+    <g class="topple"><rect x="872" y="140" width="36" height="36" rx="3"/></g>
+  </g>
+
+  <!-- attractor -->
+  <circle class="pulse" cx="1072" cy="158" r="48" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <path d="M1062 158h20M1072 148v20" stroke="#a78bfa" stroke-width="2.5"/>
+  <g class="orbit"><circle cx="1072" cy="110" r="7" fill="#2a1f4d" stroke="#a78bfa" stroke-width="2"/></g>
+</svg>

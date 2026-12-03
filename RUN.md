@@ -25,8 +25,11 @@ Separate repos, not branches or worktrees: worktrees share one `.git`, so `git l
 
 ```bash
 ./setup-arms.sh                      # creates both arm repos, plants the spec, prints both hashes
-cd harness && npm install
+cd harness && npm install && npx playwright install chromium
 ```
+
+The browser install is required: a Playwright upgrade leaves the cached browser build behind, and
+`eval.mjs` fails at launch rather than at install time.
 
 The two printed hashes must match. If you edit `SPEC.md` after an arm has started, the experiment
 is void — the arms no longer share an input.
