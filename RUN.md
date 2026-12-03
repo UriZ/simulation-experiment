@@ -60,9 +60,8 @@ Known asymmetries, acknowledged rather than corrected:
   invents a gate at all is now a result rather than a given, and two runs of arm B may produce
   structurally different factories. That is the point, but it does make B's runs less comparable
   to each other than A's are.
-- **A is confined to its own directory; B may read this machine.** B has to, in order to study
-  existing factories. A has no comparable need, and letting it wander the filesystem risks it
-  finding something that biases the build. The asymmetry is in B's favour and is deliberate.
+- **Both arms are confined to their own directory.** B's step-1 research is done against public
+  repositories online, so neither arm reads anything else on this machine.
 - **B will spend far more tokens.** Every subagent re-reads context. 2–5× is the normal range.
   Compare tokens per passing MUST check, not tokens.
 - **n = 1.** A single run per arm is an anecdote. Variance between two runs of the *same* prompt is

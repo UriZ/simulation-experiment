@@ -16,10 +16,9 @@ the simulator through that factory rather than writing it yourself.
 
 Research how people build multi-agent software factories before you design yours. Worth reading:
 
-- `/Users/urizonens/dev/agentic-dev-team` on this machine — my own agent factory, and the
-  GitHub repo `UriZ/agentic-dev-team-`. Read the agent definitions, the shared preamble, the
-  quality criteria and the pipeline. Note what the roles are, how state is carried between
-  them, and where the gates sit.
+- `https://github.com/UriZ/agentic-dev-team-` — my own agent factory, public. Read the agent
+  definitions, the shared preamble, the quality criteria and the pipeline. Note what the roles
+  are, how state is carried between them, and where the gates sit.
 - Other public takes on the same idea: search for agent-factory, multi-agent orchestration,
   orchestrator–worker, and agent-swarm patterns, and read a few real implementations rather
   than just blog posts about them.
@@ -61,11 +60,11 @@ than correct.
 
 ## Ground rules
 
-- Everything you create goes in this directory, and it is already a git repository — commit as
-  you go. Write nothing outside it; the repositories you read in step 1 are references, and you
-  must not modify them.
-- You may read anything on this machine or online, with one exception: do not read or import
-  from any other implementation of this same spec, should you come across one.
+- Everything you create goes in this directory, and this directory is the whole of your world:
+  do not read, search or list anything outside it on this machine. It is already a git
+  repository — commit as you go.
+- Your step-1 research happens online, not on this computer. Public repositories and
+  documentation are fine; other people's code on this machine is not.
 - `SPEC.md` §1 is not negotiable — no third-party physics, collision or linear-algebra library,
   and the `src/core/` boundary and §2 API signatures exactly as written. Everything the spec
   does not fix is yours to decide.
