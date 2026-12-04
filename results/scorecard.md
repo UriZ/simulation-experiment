@@ -23,9 +23,9 @@ than it was.
 
 | | arm A | arm B |
 |---|---|---|
-| conformance MUST | **25 / 26** | **26 / 26** |
+| conformance MUST | **24 / 26** | **25 / 26** |
 | conformance SHOULD | **5 / 5** | **4 / 5** |
-| the one failure | `mass-ratio` — 100:1 stack came apart; at 1000:1 the light body was pushed through the floor (y = −0.029) | `anti-tunnelling` — a 0.05 m body at 200 m/s passed through a 0.1 m wall |
+| failures | `mass-ratio` — 100:1 stack came apart; at 1000:1 the light body was pushed through the floor (y = −0.029). `restitution-apex` — see below | `restitution-apex` — see below. `anti-tunnelling` (SHOULD) — a 0.05 m body at 200 m/s passed through a 0.1 m wall |
 | scripted browser eval | **22 / 22** | **22 / 22** |
 | console errors + uncaught exceptions | **0** | **0** |
 | `npm test` | PASS | PASS |
@@ -38,6 +38,29 @@ boundary. It knew, bounded it, and wrote the limit down. That is different from 
 
 For reference, the planck-js (Box2D) adapter scores 25/26 MUST and 5/5 SHOULD on the same suite.
 **Both arms match or beat Box2D on the MUST tier.**
+
+### A defect in both arms that the suite originally could not see
+
+`restitution-apex` only had a *floor*: it asked whether a ball dropped at `e = 1` still reached
+70% of its drop height after 10 s. A ball whose apex **climbs** every bounce passes that trivially,
+and that is exactly what both arms do.
+
+| | apex change per bounce |
+|---|---|
+| arm A | **+1.61%** |
+| arm B | **+1.59%** |
+| planck / Box2D | +0.00% |
+
+Both solvers inject energy at perfect restitution. It is unphysical and it compounds — and
+because Box2D does not do it, this is not an inherent limitation of the approach. The check is now
+two-sided and both arms fail it, which is why their MUST scores dropped by one each.
+
+Arm B had already disclosed this in `STATUS.md`, with the derivation: an `e = 1` bounce
+"gains `v·g·h + (g·h)²/2` of specific energy per bounce by construction". Arm A did not mention it.
+So both have the bug; one knew.
+
+The lesson is about the grader, not the arms: **a one-sided tolerance is half a test.** Every
+numeric check that admits a range should be asked whether the other end also matters.
 
 ## Performance
 
@@ -179,6 +202,48 @@ implementations — every structural check passed for each. Conformance separate
 one check in each direction. So on everything automated, **these two arms are close to tied**, and
 the remaining signal has to come from the judged pass: feel, discoverability, visual quality, and
 the severity-tagged bug log.
+
+## Adversarial probes
+
+28 probes covering malformed input, degenerate geometry, lifetime and reentrancy traps, and
+numeric extremes — none of which the conformance suite touches. Run against both arms *and* the
+Box2D adapter as a control, because a result shared by all three is usually a wrong expectation
+rather than three wrong engines. Full logs in `results/adversarial-*.log`.
+
+| | arm A | arm B | Box2D control |
+|---|---|---|---|
+| **BAD** (crash, corruption, non-finite) | **0** | **0** | 3 |
+| WARN (survived, questionable) | 7 | 10 | 12 |
+| ok | 21 | 18 | 16 |
+
+**Both arms are more robust than the Box2D adapter on input validation.** Neither crashed, corrupted
+state, or produced a non-finite value under any probe. Things both arms handle that the control does
+not: rejecting a zero-radius circle, rejecting a negative radius, rejecting duplicate body ids, and
+surviving `addBody` called from inside a contact callback (Box2D locks the world and throws).
+
+Where the two arms disagree:
+
+| Probe | arm A | arm B |
+|---|---|---|
+| negative radius | rejects outright | accepts, then drops the body |
+| collinear (zero-area) polygon | rejects | accepts silently |
+| joint to a non-existent body | rejects | accepts silently |
+| rule spawning without bound | **bounded** — 5 bodies after 600 steps | 401 bodies in 271 steps, unbounded |
+| `restitution: 5` in the core | **not clamped** — body reached y = 131.6 | clamped, contained at y = 2.19 |
+
+Arm A validates input more strictly in three places and bounds spawn growth; arm B clamps
+out-of-range restitution in the core. Arm A's UI *does* clamp restitution (its judge verified typing
+`2` yields `1.000`) — so the validation sits in the UI rather than the core, and a scene file or an
+API caller bypasses it.
+
+Shared by both arms and the control, so a convention rather than a defect: **body angle is
+unbounded in the core** (500 rad after 600 steps in all three). Box2D does the same. Both blind
+judges independently flagged the unnormalised angle in the *inspector* — correctly, because wrapping
+for display is the UI's job, and neither UI does it.
+
+Also shared by all three, so a gap in the spec rather than in any implementation: **rules can spawn
+without bound.** Nothing in `RuleDesc` caps spawn rate or total bodies, and a rule whose spawned
+body re-triggers it grows exponentially until the frame budget dies.
 
 ## Harness bugs found while grading
 

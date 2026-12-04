@@ -16,7 +16,7 @@
       "value": "all methods behave",
       "note": "",
       "why": "The §2 API is the contract everything else is tested through — semantics, not just signatures.",
-      "ms": 5.7
+      "ms": 5.6
     },
     {
       "id": "core-purity",
@@ -42,7 +42,7 @@
       "value": "8/8",
       "note": "all 8 load and run",
       "why": "The scenes are the shared ground for every side-by-side comparison.",
-      "ms": 194.4
+      "ms": 189.6
     },
     {
       "id": "projectile",
@@ -51,7 +51,7 @@
       "value": "err 0.149 m",
       "note": "at (19.942, 0.137), want (20, 0)",
       "why": "If a free body does not trace the parabola, nothing downstream matters.",
-      "ms": 7.5
+      "ms": 6.4
     },
     {
       "id": "resting-single-body",
@@ -60,7 +60,7 @@
       "value": "y=0.5050 (want 0.5), |v|=0.0000",
       "note": "at rest on the surface",
       "why": "If a body cannot rest on the floor, there is no collision response.",
-      "ms": 1
+      "ms": 0.8
     },
     {
       "id": "momentum-1d",
@@ -69,16 +69,16 @@
       "value": "drift 0.000%",
       "note": "a.vx=0.000 b.vx=5.000 (want ~0 and ~5)",
       "why": "Momentum drift means the impulse solver is wrong, not merely imprecise.",
-      "ms": 1.5
+      "ms": 0.7
     },
     {
       "id": "restitution-apex",
       "tier": "MUST",
       "pass": true,
-      "value": "100.1% of drop height",
-      "note": "last apex 5.006 m",
-      "why": "Energy behaviour under restitution 1 is the sharpest read on solver quality.",
-      "ms": 3.9
+      "value": "100.1% of drop height, +0.00%/bounce",
+      "note": "last apex 5.006 m over 5 bounces",
+      "why": "Energy behaviour under restitution 1 is the sharpest read on solver quality — in both directions.",
+      "ms": 4.7
     },
     {
       "id": "pendulum-period",
@@ -96,7 +96,7 @@
       "value": "pen 0.0000 m, jitter 0.0000 m/s",
       "note": "tower standing",
       "why": "Stacking is where naive sequential impulse solvers visibly fail.",
-      "ms": 7.2
+      "ms": 7.4
     },
     {
       "id": "friction-holds-15deg",
@@ -123,7 +123,7 @@
       "value": "r*w/v = 1.005",
       "note": "v=8.424 w=-16.932 — want ratio ~1",
       "why": "A disc that slides down a rough slope has no real rotational dynamics.",
-      "ms": 1.9
+      "ms": 1.7
     },
     {
       "id": "contact-events",
@@ -132,7 +132,7 @@
       "value": "5 begin / 4 end",
       "note": "normal is vertical as expected",
       "why": "The UI and the rule engine both ride on these events.",
-      "ms": 1.1
+      "ms": 1
     },
     {
       "id": "determinism",
@@ -141,7 +141,7 @@
       "value": "289 contacts",
       "note": "bit-identical after 600 steps of a contact-heavy pile",
       "why": "SPEC §1.4, and a precondition for every other reproducible measurement.",
-      "ms": 153.4
+      "ms": 160.5
     },
     {
       "id": "serialize-roundtrip",
@@ -150,7 +150,7 @@
       "value": "drift 0.000015 m after 60 further steps",
       "note": "continues in agreement",
       "why": "Save/load that silently drops velocity is the most common failure here.",
-      "ms": 14
+      "ms": 15.8
     },
     {
       "id": "bodies-order-stable",
@@ -204,7 +204,7 @@
       "value": "7/7",
       "note": "all rule actions work",
       "why": "Rules are the \"interactions\" axis of the brief; partial support is a partial product.",
-      "ms": 2.4
+      "ms": 2.5
     },
     {
       "id": "joint-distance-rigid",
@@ -213,7 +213,7 @@
       "value": "max length error 0.0000 m",
       "note": "bar is 2% of 2 m",
       "why": "A rigid joint that stretches under load is not rigid.",
-      "ms": 4.7
+      "ms": 5.2
     },
     {
       "id": "joint-distance-soft",
@@ -231,7 +231,7 @@
       "value": "100:1 stacked, 1000:1 light y=0.5163",
       "note": "both ratios survived",
       "why": "Heavy-on-light is where un-warmstarted solvers push the light body through the floor.",
-      "ms": 19.9
+      "ms": 18.3
     },
     {
       "id": "stress-300-no-nan",
@@ -240,7 +240,7 @@
       "value": "303 bodies, 20 s",
       "note": "all bodies finite and contained",
       "why": "The explosion case. Every engine that ships has survived it.",
-      "ms": 2249.5
+      "ms": 2225.3
     },
     {
       "id": "anti-tunnelling",
@@ -258,7 +258,7 @@
       "value": "5/5 asleep after 15 s",
       "note": "sleeping implemented",
       "why": "Sleeping is both a perf and a stability mechanism.",
-      "ms": 2
+      "ms": 2.1
     },
     {
       "id": "revolute-motor",
@@ -267,7 +267,7 @@
       "value": "w=3.000 (want 3)",
       "note": "",
       "why": "Motorised revolute joints are what make machines possible in a sandbox.",
-      "ms": 2.7
+      "ms": 3.7
     },
     {
       "id": "stack-10-long",
@@ -276,16 +276,16 @@
       "value": "max drift 0.0005 m over 60 s",
       "note": "tower held",
       "why": "A tower that creeps over a minute means friction drift the short test misses.",
-      "ms": 24.7
+      "ms": 27.8
     },
     {
       "id": "perf-500",
       "tier": "SHOULD",
       "pass": true,
-      "value": "0.130 ms/step",
+      "value": "0.137 ms/step",
       "note": "500 bodies settled; 16.6 ms = one frame at 60 Hz",
       "why": "Step cost at 500 bodies, measured after the pile settles.",
-      "ms": 1948.3
+      "ms": 1852.9
     }
   ]
 }

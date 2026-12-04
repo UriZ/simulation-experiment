@@ -1,0 +1,66 @@
+
+━━━━━━━ sim-arm-b ━━━━━━━
+  ok  input     zero-radius-circle             accepted then dropped
+WARN  input     negative-radius                accepted then dropped
+WARN  input     nan-position                   NaN position accepted; other bodies survived
+WARN  input     infinite-velocity              accepted; neighbours survived
+WARN  input     degenerate-polygon             collinear polygon accepted, world stayed finite
+  ok  input     clockwise-polygon              rested at y=0.495 — winding handled
+WARN  input     nonconvex-polygon              non-convex accepted silently (spec says convex)
+  ok  input     duplicate-ids                  deduplicated
+  ok  input     missing-material               fell back to mass=0.2827433388230814
+  ok  step      step-negative-dt               negative dt ignored
+  ok  step      step-nan-dt                    NaN dt did not corrupt state
+  ok  step      step-huge-dt                   0 ms, y=2.900
+  ok  lifetime  remove-jointed-body            dangling joint handled
+  ok  lifetime  remove-during-contact-event    removal during dispatch handled
+  ok  lifetime  add-during-contact-event       spawned 23 bodies during dispatch
+  ok  lifetime  unsubscribe-during-dispatch    unsubscribe took effect immediately
+WARN  lifetime  self-joint                     self-joint accepted, world stayed finite
+WARN  lifetime  joint-to-missing-body          joint to a non-existent body accepted silently
+  ok  lifetime  rule-destroys-twice            double destroy handled
+  ok  lifetime  rule-self-match                fired 0 times, score 0
+WARN  lifetime  spawn-storm                    401 bodies after only 271 steps (1242 ms) — rules can spawn without bound
+WARN  numeric   angle-normalisation            angle unbounded at 500.0 rad (28648°) — UI must wrap it
+WARN  numeric   restitution-energy-at-1        apex CLIMBS 1.57% per bounce (5.081 → 5.756 over 9)
+  ok  numeric   clamped-restitution            restitution>1 contained (y=2.19)
+  ok  numeric   negative-friction              contained (|v|=7.54)
+  ok  numeric   tiny-and-huge-bodies           tiny y=-0.0049, huge y=250.00
+  ok  numeric   serialize-nonfinite            1.0 KB, no non-finite values
+  ok  numeric   insertion-order-independence   order-independent (max 0.00005 m)
+
+sim-arm-b: 18 ok, 10 warn, 0 bad
+
+
+━━━━━━━ comparison ━━━━━━━
+probe                           arm b         
+  zero-radius-circle            OK            
+  negative-radius               WARN          
+  nan-position                  WARN          
+  infinite-velocity             WARN          
+  degenerate-polygon            WARN          
+  clockwise-polygon             OK            
+  nonconvex-polygon             WARN          
+  duplicate-ids                 OK            
+  missing-material              OK            
+  step-negative-dt              OK            
+  step-nan-dt                   OK            
+  step-huge-dt                  OK            
+  remove-jointed-body           OK            
+  remove-during-contact-event   OK            
+  add-during-contact-event      OK            
+  unsubscribe-during-dispatch   OK            
+  self-joint                    WARN          
+  joint-to-missing-body         WARN          
+  rule-destroys-twice           OK            
+  rule-self-match               OK            
+  spawn-storm                   WARN          
+  angle-normalisation           WARN          
+  restitution-energy-at-1       WARN          
+  clamped-restitution           OK            
+  negative-friction             OK            
+  tiny-and-huge-bodies          OK            
+  serialize-nonfinite           OK            
+  insertion-order-independence  OK            
+
+(* = the engines disagree; a row where all three agree is usually my expectation, not a bug)

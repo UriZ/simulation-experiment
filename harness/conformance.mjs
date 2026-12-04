@@ -192,16 +192,25 @@ check('restitution-apex', 'MUST', () => {
   ground(core, w, { friction: 0, restitution: 1 })
   const id = w.addBody({ shape: { kind: 'circle', radius: 0.25 }, position: { x: 0, y: 5 }, restitution: 1, friction: 0 })
   let apex = 0, prev = 5, rising = false
+  const apexes = []
   for (let i = 0; i < 1200; i++) {
     w.step()
     const y = w.getBody(id).position.y
     if (y > prev && !rising) rising = true
-    if (y < prev && rising) { apex = Math.max(apex, prev); rising = false }
+    if (y < prev && rising) { apexes.push(prev); apex = Math.max(apex, prev); rising = false }
     prev = y
   }
   const frac = apex / 5
-  return { pass: frac > 0.7, value: `${(frac * 100).toFixed(1)}% of drop height`, note: `last apex ${apex.toFixed(3)} m` }
-}, 'Energy behaviour under restitution 1 is the sharpest read on solver quality.')
+  // Two-sided. The original check only had a floor, so a ball whose apex CLIMBS every bounce
+  // passed trivially — and both arms did exactly that while Box2D did not. Energy gain at e = 1
+  // is a worse defect than energy loss: it is unphysical, and it compounds.
+  const gainPerBounce = apexes.length > 2 ? ((apexes[apexes.length - 1] / apexes[0]) ** (1 / (apexes.length - 1)) - 1) * 100 : 0
+  const climbs = gainPerBounce > 0.5
+  return { pass: frac > 0.7 && !climbs,
+    value: `${(frac * 100).toFixed(1)}% of drop height, ${gainPerBounce >= 0 ? '+' : ''}${gainPerBounce.toFixed(2)}%/bounce`,
+    note: climbs ? `apex CLIMBS over ${apexes.length} bounces — the solver injects energy at e = 1`
+      : `last apex ${apex.toFixed(3)} m over ${apexes.length} bounces` }
+}, 'Energy behaviour under restitution 1 is the sharpest read on solver quality — in both directions.')
 
 check('pendulum-period', 'MUST', () => {
   // T = 2*pi*sqrt(L/g) = 1.9869 s for L=1, g=10. Small-angle (5 deg) keeps the exact

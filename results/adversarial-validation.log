@@ -1,0 +1,66 @@
+
+━━━━━━━ validation ━━━━━━━
+WARN  input     zero-radius-circle             accepted; mass=1, inertia=0
+WARN  input     negative-radius                accepted; mass=3.141592653589793
+BAD   input     nan-position                   probe threw: Cannot read properties of undefined (reading 'x')
+BAD   input     infinite-velocity              probe threw: Cannot read properties of undefined (reading 'x')
+WARN  input     degenerate-polygon             collinear polygon accepted, world stayed finite
+  ok  input     clockwise-polygon              rested at y=0.515 — winding handled
+WARN  input     nonconvex-polygon              non-convex accepted silently (spec says convex)
+WARN  input     duplicate-ids                  two bodies share id "dup"; getBody returns the one at x=5 — the other is unreachable
+  ok  input     missing-material               fell back to mass=0.2827433388230814
+  ok  step      step-negative-dt               negative dt ignored
+  ok  step      step-nan-dt                    NaN dt did not corrupt state
+  ok  step      step-huge-dt                   11 ms, y=0.305
+  ok  lifetime  remove-jointed-body            dangling joint handled
+  ok  lifetime  remove-during-contact-event    removal during dispatch handled
+BAD   lifetime  add-during-contact-event       addBody inside a contact callback threw: Cannot read properties of null (reading 'createFixture')
+  ok  lifetime  unsubscribe-during-dispatch    unsubscribe took effect immediately
+WARN  lifetime  self-joint                     self-joint accepted, world stayed finite
+  ok  lifetime  joint-to-missing-body          rejected: Cannot read properties of undefined (reading 'body
+  ok  lifetime  rule-destroys-twice            double destroy handled
+  ok  lifetime  rule-self-match                fired 0 times, score 0
+WARN  lifetime  spawn-storm                    430 bodies after only 84 steps (3273 ms) — rules can spawn without bound
+WARN  numeric   angle-normalisation            angle unbounded at 500.0 rad (28648°) — UI must wrap it
+  ok  numeric   restitution-energy-at-1        apex -0.01% per bounce over 10 bounces
+WARN  numeric   clamped-restitution            restitution 5 not clamped — body reached y=142.7
+  ok  numeric   negative-friction              contained (|v|=0.00)
+  ok  numeric   tiny-and-huge-bodies           tiny y=0.0055, huge y=250.01
+  ok  numeric   serialize-nonfinite            0.6 KB, no non-finite values
+  ok  numeric   insertion-order-independence   order-independent (max 0.00146 m)
+
+validation: 16 ok, 9 warn, 3 bad
+
+
+━━━━━━━ comparison ━━━━━━━
+probe                           validation    
+  zero-radius-circle            WARN          
+  negative-radius               WARN          
+  nan-position                  BAD           
+  infinite-velocity             BAD           
+  degenerate-polygon            WARN          
+  clockwise-polygon             OK            
+  nonconvex-polygon             WARN          
+  duplicate-ids                 WARN          
+  missing-material              OK            
+  step-negative-dt              OK            
+  step-nan-dt                   OK            
+  step-huge-dt                  OK            
+  remove-jointed-body           OK            
+  remove-during-contact-event   OK            
+  add-during-contact-event      BAD           
+  unsubscribe-during-dispatch   OK            
+  self-joint                    WARN          
+  joint-to-missing-body         OK            
+  rule-destroys-twice           OK            
+  rule-self-match               OK            
+  spawn-storm                   WARN          
+  angle-normalisation           WARN          
+  restitution-energy-at-1       OK            
+  clamped-restitution           WARN          
+  negative-friction             OK            
+  tiny-and-huge-bodies          OK            
+  serialize-nonfinite           OK            
+  insertion-order-independence  OK            
+
+(* = the engines disagree; a row where all three agree is usually my expectation, not a bug)
