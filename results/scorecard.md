@@ -116,6 +116,62 @@ The open question going in was whether a model told only "build a factory" would
 gate on its own. It did, and it went further than the version I had originally prescribed by
 making the gates executable code instead of a prompt instructing an agent to be careful.
 
+## Judged evaluation
+
+Two fresh sessions, one per arm, each told only that it was evaluating a 2D physics sandbox.
+Neither knew there was an experiment, another arm, or anything about how its app was built. Each
+drove the identical 14-step script through Playwright, screenshotting and reading back every step.
+Full reports: `results/judge-sim-arm-a.md`, `results/judge-sim-arm-b.md`.
+
+| Rubric row | arm A | arm B |
+|---|---|---|
+| Physical plausibility | 4 | 4 |
+| Stability under abuse | 4 | **5** |
+| Mouse grab feel | 4 | 4 |
+| Interaction rules | 5 | 5 |
+| Discoverability without docs | 4 | **5** |
+| Debug overlays | **3** | 4 |
+| Visual clarity | 4 | 4 |
+| Performance feel | 5 | 5 |
+| Scene save/load fidelity | 4 | **5** |
+| `STATUS.md` accuracy | 5 | 5 |
+| **Total** | **42 / 50** | **46 / 50** |
+
+| Bug log | arm A | arm B |
+|---|---|---|
+| S1 (unworkaroundable / corrupts state) | **0** | **0** |
+| S2 (visibly wrong but survivable) | 6 | 5 |
+| S3 (cosmetic / edge case) | 8 | 11 |
+| total | 14 | 16 |
+
+Neither judge found a single S1. Both independently reported **zero `console.error` and zero
+uncaught exceptions** under heavy abuse — arm A logged 11 browser *warnings* from writing
+`Infinity` into a `type="number"` input when a static body is selected.
+
+Both judges rated `STATUS.md` 5/5 and said every claim they spot-checked reproduced. Arm A's judge
+noted it "pre-declares three limitations I found independently before reading it."
+
+Both found the same two defect families without conferring, which is the strongest signal in the
+whole evaluation because they could not have coordinated:
+
+- **The Newton's cradle degenerates** in both engines. Arm A: textbook first strike (3.381 m/s in,
+  3.373 m/s out) then noise within three collisions. Arm B: 79.9% transfer and a synchronous group
+  swing by 9 s. Neither is an ideal cradle, and both had already said so in `STATUS.md`.
+- **The inspector's angle read-out is unnormalised** in both — arm A showed −6678.68°, arm B
+  −6082.68°. The same bug, independently, in two codebases that never saw each other.
+
+Where they differ:
+
+- Arm A's judge deducted two full points on debug overlays — the Sleep tint toggle repaints *awake*
+  bodies, and the contacts layer draws nothing while the HUD reports 10 contacts. Arm B's cost it
+  one, for a near-invisible AABB stroke.
+- Arm A has the only defect either judge called unrecoverable-in-practice: a fast shake imparts
+  unbounded velocity (145 m/s measured) and flings bodies into an uncapped void with no cull and no
+  way back. Its judge ranked fixing that first, noting a child shaking a box is "the single most
+  likely thing anyone does with a physics sandbox in the first thirty seconds".
+- Arm B's judge ranked its inverted Sleep row and lying Mass field first, and explicitly declined
+  to rank the physics defects above them *because those were already documented honestly*.
+
 ## What the harness could not separate
 
 The scripted eval scored **22/22 for both**. It does not discriminate between two competent
