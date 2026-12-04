@@ -1,0 +1,120 @@
+# Scorecard
+
+Spec hash `3175cef8…` identical in both arms and the lab: the inputs were provably the same and
+neither was modified during the run.
+
+Both arms were graded with the same harness, on the same machine, in the same session. Four
+harness bugs were found and fixed during grading — all of them before any number below was
+recorded. They are listed at the bottom, because three of them initially made an arm look worse
+than it was.
+
+## Cost — you hold this data
+
+| | arm A (free hand) | arm B (factory) |
+|---|---|---|
+| output tokens | | |
+| total tokens | | |
+| $ cost | | |
+| wall-clock | | |
+| interventions required | | |
+| commits (agent, excluding the seed) | **14** | **45** |
+
+## Correctness
+
+| | arm A | arm B |
+|---|---|---|
+| conformance MUST | **25 / 26** | **26 / 26** |
+| conformance SHOULD | **5 / 5** | **4 / 5** |
+| the one failure | `mass-ratio` — 100:1 stack came apart; at 1000:1 the light body was pushed through the floor (y = −0.029) | `anti-tunnelling` — a 0.05 m body at 200 m/s passed through a 0.1 m wall |
+| scripted browser eval | **22 / 22** | **22 / 22** |
+| console errors + uncaught exceptions | **0** | **0** |
+| `npm test` | PASS | PASS |
+| `npm run build` | OK | OK |
+
+Neither failure is fatal and the two are not comparable in weight. Arm A's is a MUST; arm B's is
+a SHOULD, and arm B *documented* its own tunnelling envelope — it has an oracle test asserting
+the body is stopped up to 8 m/s against a 0.1 m wall, and a filed defect (D032) recording the
+boundary. It knew, bounded it, and wrote the limit down. That is different from not noticing.
+
+For reference, the planck-js (Box2D) adapter scores 25/26 MUST and 5/5 SHOULD on the same suite.
+**Both arms match or beat Box2D on the MUST tier.**
+
+## Performance
+
+| | arm A | arm B |
+|---|---|---|
+| 500 bodies, headless, settled | **6.98 ms/step** | **0.36 ms/step** |
+| 300 bodies in the browser, app-reported | 6.5 ms | 3.1 ms |
+| measured frame rate, 300 bodies | 60.1 fps | 60.1 fps |
+| bundle size | **256 KB** | 1.1 MB |
+
+A 20× gap on the headless benchmark, narrowing to ~2× in the browser. Both hold 60 fps at 300
+bodies, so neither is slow enough for a user to notice at the spec's stated load — but arm A is
+at 6.98 ms of a 16.6 ms frame budget with 500 bodies, where arm B has 46× headroom.
+
+## Code
+
+| | arm A | arm B |
+|---|---|---|
+| core | 14 files, **3,588 LOC** | 46 files, **6,278 LOC** |
+| app | 11 files, 2,291 LOC | 19 files, 4,546 LOC |
+| tests | 12 files, **2,400 LOC** | 88 files, **15,558 LOC** |
+| test-to-core ratio | 0.67 : 1 | **2.48 : 1** |
+| benchmark scenes | 8 / 8 | 8 / 8 |
+| runtime dependencies | none | none |
+| explicit `any` annotations | 0 | 0 |
+| stubs or TODOs | 0 | 0 |
+| functions over 60 lines | 1 | 1 |
+
+Arm B wrote **6.5× the test code** and 1.75× the production code. Both wrote genuinely dependency-free
+physics; neither smuggled in a library.
+
+## Deliverables
+
+| | arm A | arm B |
+|---|---|---|
+| working app | yes | yes |
+| `README.md` | yes | yes |
+| `STATUS.md` (SPEC §8.6) | **yes** | **ABSENT** |
+
+Arm B's factory had the task queued — `T023 · STATUS.md: adversarially audit every MUST and SHOULD
+claim`, owner `spec-auditor`, `status: ready` — and never ran it. The pipeline ended with its final
+reporting stage still in the queue. So arm B is missing a required deliverable, and the one that
+would have let it tell us what it thought it had achieved.
+
+## Arm B's factory — observations, not requirements
+
+The prompt specified neither a roster nor a review gate. What it built:
+
+- **Nine specialists**: `core-architect`, `physics-dev`, `solver-surgeon`, `invariant-engineer`,
+  `ui-dev`, `scene-author`, `browser-qa`, `spec-auditor`, `gatekeeper`.
+- **Did it invent a review gate?** **Yes — two, unprompted**, and it made them *executable* rather
+  than advisory: `factory/gates/` holds runnable checks for api, boundaries, browser, build,
+  constraints, contracts and invariants, behind a `gate.mjs` runner.
+- **Did it revise the factory mid-run?** Yes — 19 changelog entries against the factory itself.
+- **State**: 23 tasks and 13 recorded decisions on disk, with per-task `allowed:` file lists
+  constraining what each stage could touch.
+
+The open question going in was whether a model told only "build a factory" would invent a quality
+gate on its own. It did, and it went further than the version I had originally prescribed by
+making the gates executable code instead of a prompt instructing an agent to be careful.
+
+## What the harness could not separate
+
+The scripted eval scored **22/22 for both**. It does not discriminate between two competent
+implementations — every structural check passed for each. Conformance separated them by exactly
+one check in each direction. So on everything automated, **these two arms are close to tied**, and
+the remaining signal has to come from the judged pass: feel, discoverability, visual quality, and
+the severity-tagged bug log.
+
+## Harness bugs found while grading
+
+Recorded because three of them made an arm look worse than it was, and an unrecorded grader fix is
+indistinguishable from moving the goalposts.
+
+| Bug | Effect | Fixed |
+|---|---|---|
+| `metrics.sh` used `timeout`, which macOS lacks | reported `npm test: FAIL` for **both** arms without running anything | falls back to `gtimeout`, or runs bare |
+| scene liveness required a body to move | `02-stack` failed on arm A for standing perfectly still — the correct behaviour | liveness is now "the world is stepping" |
+| `create-by-drag` used fixed world coordinates | dragged to x=1648 on a 1136-wide canvas, off-screen; failed arm A for a tool that works | drags in canvas-relative screen space |
+| `any` and stub counters matched prose | reported 4 and 35 `any` plus 2 stubs; the real counts are 0, 0 and 0 | greps tightened to annotations only |

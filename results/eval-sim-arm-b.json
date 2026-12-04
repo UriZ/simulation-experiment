@@ -1,0 +1,120 @@
+{
+  "arm": "/Users/urizonens/dev/sim-arm-b",
+  "passed": 22,
+  "total": 22,
+  "checks": [
+    {
+      "id": "app-loads",
+      "pass": true,
+      "detail": "canvas present"
+    },
+    {
+      "id": "hook-present",
+      "pass": true,
+      "detail": "window.__sim.version === 1"
+    },
+    {
+      "id": "hook-complete",
+      "pass": true,
+      "detail": "all methods present"
+    },
+    {
+      "id": "testids",
+      "pass": true,
+      "detail": "20/20"
+    },
+    {
+      "id": "scene:01-projectile",
+      "pass": true,
+      "detail": "2 bodies, 60.3 fps, stepping"
+    },
+    {
+      "id": "scene:02-stack",
+      "pass": true,
+      "detail": "11 bodies, 60.3 fps, stepping"
+    },
+    {
+      "id": "scene:03-ramp-friction",
+      "pass": true,
+      "detail": "7 bodies, 60.2 fps, stepping"
+    },
+    {
+      "id": "scene:04-pendulum",
+      "pass": true,
+      "detail": "2 bodies, 60.3 fps, stepping"
+    },
+    {
+      "id": "scene:05-newtons-cradle",
+      "pass": true,
+      "detail": "5 bodies, 60.1 fps, stepping"
+    },
+    {
+      "id": "scene:06-attractor",
+      "pass": true,
+      "detail": "5 bodies, 60.3 fps, stepping"
+    },
+    {
+      "id": "scene:07-domino-rules",
+      "pass": true,
+      "detail": "15 bodies, 60.2 fps, stepping"
+    },
+    {
+      "id": "scene:08-stress-300",
+      "pass": true,
+      "detail": "303 bodies, 60.1 fps, stepping"
+    },
+    {
+      "id": "pause-freezes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "single-step",
+      "pass": true,
+      "detail": "one step advanced the world"
+    },
+    {
+      "id": "reset-works",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "grab-follows-cursor",
+      "pass": true,
+      "detail": "moved 4.73 m"
+    },
+    {
+      "id": "grab-is-physical",
+      "pass": true,
+      "detail": "9 other bodies disturbed — a teleport drag disturbs few or none"
+    },
+    {
+      "id": "rules-fire-in-app",
+      "pass": true,
+      "detail": "score 0 -> 27"
+    },
+    {
+      "id": "perf-stress-300",
+      "pass": true,
+      "detail": "60.1 fps measured, app reports {\"bodyCount\":303,\"contactCount\":620,\"steps\":247,\"stepTimeMs\":3.0999999940395355,\"fps\":60.04307774053982,\"frameMs\":16.5,\"subSteps\":1}"
+    },
+    {
+      "id": "debug-overlays-toggle",
+      "pass": true,
+      "detail": "see results/shots-*/debug-overlays-on.png — judged visually"
+    },
+    {
+      "id": "create-by-drag",
+      "pass": true,
+      "detail": "2 -> 3 bodies"
+    },
+    {
+      "id": "console-clean",
+      "pass": true,
+      "detail": "0 console errors, 0 uncaught exceptions"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshots": "/Users/urizonens/dev/simulation-experiment/results/shots-sim-arm-b"
+}

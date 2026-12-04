@@ -44,11 +44,12 @@ echo '```'
 echo
 echo '## Type safety and shortcuts'
 echo
-printf -- '- explicit `any`: %s\n' "$([ -n "$ALL" ] && xargs grep -ho '\bany\b' <<< "$ALL" 2>/dev/null | wc -l | tr -d ' ' || echo 0)"
+printf -- '- explicit `any` annotations: %s\n' "$([ -n "$ALL" ] && xargs grep -hoE ':[[:space:]]*any\b|<any>|as any|\bany\[\]' <<< "$ALL" 2>/dev/null | wc -l | tr -d ' ' || echo 0)"
 printf -- '- `@ts-ignore` / `@ts-expect-error`: %s\n' "$([ -n "$ALL" ] && xargs grep -c 'ts-ignore\|ts-expect-error' <<< "$ALL" 2>/dev/null | awk -F: '{s+=$2} END{print s+0}' || echo 0)"
 printf -- '- `as any` casts: %s\n' "$([ -n "$ALL" ] && xargs grep -o 'as any' <<< "$ALL" 2>/dev/null | wc -l | tr -d ' ' || echo 0)"
 printf -- '- TODO / FIXME / XXX / HACK: %s\n' "$([ -n "$ALL" ] && xargs grep -oE 'TODO|FIXME|XXX|HACK' <<< "$ALL" 2>/dev/null | wc -l | tr -d ' ' || echo 0)"
-printf -- '- `not implemented` / `throw new Error..unimplemented`: %s\n' "$([ -n "$ALL" ] && xargs grep -oiE 'not implemented|unimplemented|stub' <<< "$ALL" 2>/dev/null | wc -l | tr -d ' ' || echo 0)"
+# Crude: matches prose as well as code, so treat a non-zero count as "go and look", not as a defect.
+printf -- '- `not implemented` / `unimplemented` / `stub` mentions (incl. comments): %s\n' "$([ -n "$ALL" ] && xargs grep -oiE 'not implemented|unimplemented|stub' <<< "$ALL" 2>/dev/null | wc -l | tr -d ' ' || echo 0)"
 echo
 echo '## Dependencies'
 echo '```'
@@ -67,7 +68,10 @@ du -sh "$ARM/dist" 2>/dev/null || echo "no dist/"
 echo '```'
 echo '## Tests'
 echo '```'
-( cd "$ARM" && timeout 600 npm test >/tmp/test-$NAME.log 2>&1 && echo "npm test: PASS" || echo "npm test: FAIL"; tail -20 /tmp/test-$NAME.log )
+# macOS has no `timeout`; use gtimeout when present, otherwise run bare rather than
+# reporting a spurious FAIL because the wrapper binary is missing.
+TO=""; command -v timeout >/dev/null && TO="timeout 900"; command -v gtimeout >/dev/null && TO="gtimeout 900"
+( cd "$ARM" && $TO npm test >/tmp/test-$NAME.log 2>&1 && echo "npm test: PASS" || echo "npm test: FAIL"; tail -25 /tmp/test-$NAME.log )
 echo '```'
 echo
 echo '## Git history'

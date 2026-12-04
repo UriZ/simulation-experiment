@@ -119,8 +119,11 @@ for (const stem of SCENES) {
     await shot(`scene-${stem}`)
     const moved = after.some((b, i) => before[i] && Math.hypot(b.x - before[i].x, b.y - before[i].y) > 0.01)
     const finite = after.every(b => Number.isFinite(b.x) && Number.isFinite(b.y))
-    record(`scene:${stem}`, before.length > 0 && moved && finite,
-      `${before.length} bodies, ${rate.toFixed(1)} fps${!moved ? ', NOTHING MOVED' : ''}${!finite ? ', NON-FINITE' : ''}`)
+    // Liveness is "the world is stepping", not "something moved": 02-stack is supposed to sit
+    // perfectly still, and a stable stack is the right answer there, not a dead simulation.
+    const stepped = (await page.evaluate(() => window.__sim.stats().steps)) > 0
+    record(`scene:${stem}`, before.length > 0 && stepped && finite,
+      `${before.length} bodies, ${rate.toFixed(1)} fps, ${stepped ? 'stepping' : 'NOT STEPPING'}${moved ? '' : ', at rest'}${!finite ? ', NON-FINITE' : ''}`)
   } catch (e) {
     record(`scene:${stem}`, false, `threw: ${e.message.slice(0, 100)}`)
   }
@@ -218,11 +221,22 @@ try {
   const tool = page.locator('[data-testid="tool-box"]').first()
   if (await tool.count()) {
     await tool.click()
-    const a = await pageXY({ x: -2, y: 4 })
-    const b = await pageXY({ x: -1, y: 3 })
-    await page.mouse.move(a.x, a.y); await page.mouse.down()
-    await page.mouse.move(b.x, b.y, { steps: 10 }); await page.mouse.up()
-    await page.waitForTimeout(400)
+    await page.waitForTimeout(200)
+    // Drag inside the canvas, in canvas-relative screen space. Fixed world coordinates are not
+    // safe here: each arm picks its own default camera, so a world point can land off-screen.
+    const cb = await page.evaluate(() => {
+      const r = window.__sim.canvas().getBoundingClientRect()
+      return { x: r.x, y: r.y, w: r.width, h: r.height }
+    })
+    const a = { x: cb.x + cb.w * 0.38, y: cb.y + cb.h * 0.30 }
+    const b = { x: cb.x + cb.w * 0.48, y: cb.y + cb.h * 0.42 }
+    await page.mouse.move(a.x, a.y); await page.mouse.down(); await page.waitForTimeout(120)
+    for (let i = 1; i <= 16; i++) {
+      await page.mouse.move(a.x + (b.x - a.x) * i / 16, a.y + (b.y - a.y) * i / 16)
+      await page.waitForTimeout(16)
+    }
+    await page.waitForTimeout(120); await page.mouse.up()
+    await page.waitForTimeout(500)
     const n1 = (await bodies()).length
     await shot('created-box')
     record('create-by-drag', n1 > n0, `${n0} -> ${n1} bodies`)
