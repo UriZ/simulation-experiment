@@ -245,6 +245,57 @@ Also shared by all three, so a gap in the spec rather than in any implementation
 without bound.** Nothing in `RuleDesc` caps spawn rate or total bodies, and a rule whose spawned
 body re-triggers it grows exponentially until the frame budget dies.
 
+## UI adversarial probes
+
+17 probes against the presentation layer, where both judges said the defects cluster. Driven
+through the §7 contract only, so the script knows nothing about either UI's design. Absent
+features are reported ABSENT, not failed. Logs: `results/ui-adversarial-*.json`.
+
+| | arm A | arm B |
+|---|---|---|
+| **BAD** | **1** | **3** |
+| WARN | 0 | 0 |
+| ok / absent | 16 | 14 |
+
+Every BAD independently reproduces something a blind judge found, which is the strongest
+cross-validation available here — the probes and the judges share no code and no knowledge.
+
+| Defect | arm A | arm B | judge who found it first |
+|---|---|---|---|
+| inspector angle unnormalised | **11573.7°** | **11344.6°** | both (−6678.68° / −6082.68°) |
+| sleeping body not reported asleep | ok | **BAD** | judge-beta (B1, ranked #1) |
+| mass field displays `0` while mass is `0.25` | ok | **BAD** | judge-beta (B2, ranked #1) |
+
+Both arms pass everything else: typing in a number field fires no hotkey, selection is cleared
+when its body is deleted, 60 resets while running leave the scene intact, zoom clamps cleanly at
+both ends with `worldToScreen` finite, undo restores a created body, and a missing scene, a
+`../` traversal and an absolute path are all handled without a console error.
+
+Two differences worth noting that are not failures:
+
+- **Grab energy injection.** Under an identical 60-reversal shake, arm A's grab peaks at
+  **30.6 m/s** against arm B's **3.2–5.3 m/s**. Neither flung a body out of the world in this
+  test, but judge-alpha reached 145 m/s on arm A with a more violent gesture and ranked the
+  resulting unbounded-velocity escape as arm A's most urgent fix. Arm B's spring saturates
+  instead, which its own judge marked down as feeling unresponsive. The same design choice is a
+  strength at one end and a weakness at the other.
+- **Console warnings**: arm A emits 3 (`The specified value "∞" cannot be parsed`, from writing
+  `Infinity` into a `type="number"` input when a static body is selected); arm B emits 0. Neither
+  has a single error or uncaught exception.
+
+### Probe bugs found and fixed
+
+The first version of this suite reported arm A as clean on the angle read-out. It was wrong: it
+scraped `innerText`, and both apps put their read-outs in `<input>` elements, whose values
+`innerText` does not include. The probe now pairs every input with its nearest label and only
+considers read-outs that are plainly an angle. A second version injected the spinning body
+straight through `__sim.world`, bypassing the apps' own bookkeeping so the inspector never showed
+it; it now loads a scene through the documented path instead.
+
+Both failures had the same shape as the harness bugs found earlier: **the probe reported "ok"
+because it was looking in the wrong place.** A green result from a new check deserves as much
+suspicion as a red one until it has been shown it can fail.
+
 ## Harness bugs found while grading
 
 Recorded because three of them made an arm look worse than it was, and an unrecorded grader fix is

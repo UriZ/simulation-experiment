@@ -1,0 +1,96 @@
+{
+  "arm": "/Users/urizonens/dev/sim-arm-a",
+  "out": [
+    {
+      "id": "inspector-sleep",
+      "verdict": "ok",
+      "note": "a sleeping body is reported as asleep"
+    },
+    {
+      "id": "inspector-sleep-static",
+      "verdict": "ABSENT",
+      "note": "no sleep row"
+    },
+    {
+      "id": "mass-field-lies",
+      "verdict": "ok",
+      "note": "rejected; field shows \"0.350\", mass 0.35"
+    },
+    {
+      "id": "shortcut-while-typing",
+      "verdict": "ok",
+      "note": "field kept \"0.60005\", no shortcut fired"
+    },
+    {
+      "id": "selection-after-delete",
+      "verdict": "ok",
+      "note": "selected() = null after deleting that body"
+    },
+    {
+      "id": "selection-after-reset",
+      "verdict": "ok",
+      "note": "selection \"box0\" is valid"
+    },
+    {
+      "id": "grab-energy-injection",
+      "verdict": "ok",
+      "note": "peak speed 30.6 m/s during shake, 0 bodies flung out of the world"
+    },
+    {
+      "id": "lost-body-recovery",
+      "verdict": "ok",
+      "note": "nothing left the world"
+    },
+    {
+      "id": "angle-display",
+      "verdict": "BAD",
+      "note": "inspector shows 11573.747° — unnormalised (the core angle 208.0 rad is legitimately unbounded; wrapping for display is the UI's job)"
+    },
+    {
+      "id": "bad-scene-missing",
+      "verdict": "ok",
+      "note": "app survived, handled cleanly"
+    },
+    {
+      "id": "bad-scene-traversal",
+      "verdict": "ok",
+      "note": "app survived, handled cleanly"
+    },
+    {
+      "id": "bad-scene-absolute",
+      "verdict": "ok",
+      "note": "app survived, handled cleanly"
+    },
+    {
+      "id": "reset-spam",
+      "verdict": "ok",
+      "note": "11 bodies after 60 resets while running, all finite: true"
+    },
+    {
+      "id": "step-while-running",
+      "verdict": "ok",
+      "note": "step while playing: steps 48 -> 52, isPaused now true"
+    },
+    {
+      "id": "zoom-extremes",
+      "verdict": "ok",
+      "note": "worldToScreen finite at both clamps; 61 fps fully zoomed in on 300 bodies"
+    },
+    {
+      "id": "undo-redo",
+      "verdict": "ok",
+      "note": "create 11->12, undo -> 11"
+    },
+    {
+      "id": "console-clean",
+      "verdict": "ok",
+      "note": "0 console errors / uncaught exceptions, 3 warnings"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "The specified value \"∞\" cannot be parsed, or is out of range.",
+    "The specified value \"∞\" cannot be parsed, or is out of range.",
+    "The specified value \"∞\" cannot be parsed, or is out of range."
+  ]
+}
