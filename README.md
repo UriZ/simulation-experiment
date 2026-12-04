@@ -14,6 +14,26 @@ objects. Big enough that delegation could plausibly pay for itself; bounded enou
 
 <img src="docs/pipeline.svg" alt="One spec feeds two isolated arms; both are graded by the same hidden harness, producing one scorecard" width="100%">
 
+## Results
+
+The experiment has run. **[Read the findings →](FINDINGS.md)**
+
+| | arm A — free hand | arm B — self-built factory |
+|---|---|---|
+| repo | [`physics-simulation-a`](https://github.com/UriZ/physics-simulation-a) | [`physics-simulation-b`](https://github.com/UriZ/physics-simulation-b) |
+| conformance MUST | 24 / 26 | **25 / 26** |
+| blind judge | 42 / 50 | **46 / 50** |
+| S1 defects | **0** | **0** |
+| 500 bodies | 6.98 ms/step | **0.36 ms/step** |
+| test LOC | 2,400 | **15,558** |
+| wall-clock | 1× | ~2× |
+
+Short version: the factory did not buy correctness — one conformance check each way, zero S1
+defects on either side, both matching or beating a Box2D port. It bought **test depth and
+self-knowledge**. Both engines share the same three undetected defects; only one of them had
+found, bounded and documented its own. And asked merely to "build a factory", arm B decided
+unprompted that it needed executable quality gates.
+
 ## The question
 
 Not "which produces better code" — that is unanswerable at this sample size. The measurable
