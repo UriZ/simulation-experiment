@@ -75,12 +75,29 @@ physics; neither smuggled in a library.
 |---|---|---|
 | working app | yes | yes |
 | `README.md` | yes | yes |
-| `STATUS.md` (SPEC §8.6) | **yes** | **ABSENT** |
+| `STATUS.md` (SPEC §8.6) | yes | **yes — 217 lines, 80 table rows** |
 
-Arm B's factory had the task queued — `T023 · STATUS.md: adversarially audit every MUST and SHOULD
-claim`, owner `spec-auditor`, `status: ready` — and never ran it. The pipeline ended with its final
-reporting stage still in the queue. So arm B is missing a required deliverable, and the one that
-would have let it tell us what it thought it had achieved.
+> **Correction.** An earlier version of this scorecard recorded arm B's `STATUS.md` as ABSENT and
+> its final reporting stage as never run. That was wrong, and it was my error, not arm B's: **I
+> graded arm B while it was still running.** Conformance ran at 10:19 and the browser eval at
+> 10:24; arm B wrote `STATUS.md` at 10:35 and committed `T023: STATUS.md written and audited;
+> terminal gate PASS` at 10:41. I read the task file at `status: ready` because it was about to
+> run, not because it had been abandoned.
+>
+> What survives: **no application code changed** after my conformance run — the later commits touch
+> only `STATUS.md`, factory state and documentation — so arm B's 26/26 MUST and 22/22 eval figures
+> stand as measured. Arm A's last commit was 02:09, eight hours before grading, so arm A was
+> genuinely finished and its figures were never at risk.
+>
+> The lesson for the protocol: "both have finished" needs to be verified against the repo, not
+> taken on trust. `RUN.md` now says to confirm no commit has landed in the last 30 minutes and to
+> record the graded commit SHA before running anything.
+
+Arm B's `STATUS.md` is unusually candid. It discloses the `e = 1` energy gain *with the
+derivation* (`gains v·g·h + (g·h)²/2 of specific energy per bounce by construction`), refuses to
+quote a single tunnelling speed because the envelope depends on wall geometry, and states the
+Newton's cradle transfers **79.9%** of the incident speed rather than claiming an ideal cradle.
+Its blind judge independently measured **80.2%**.
 
 ## Arm B's factory — observations, not requirements
 

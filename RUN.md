@@ -83,6 +83,19 @@ and every intervention you made with a one-line reason.
 
 ## Grading
 
+**First, confirm the arm has actually stopped.** "It finished" is not enough — an agent's final
+reporting stage can still be in flight, and grading a moving target produces findings that are
+artifacts of timing. For each arm:
+
+```bash
+git -C ../sim-arm-a log -1 --date=relative --pretty='%h %ad %s'   # nothing in the last 30 min
+git -C ../sim-arm-a status --short                                 # clean tree
+git -C ../sim-arm-a rev-parse HEAD                                 # record this SHA in the scorecard
+```
+
+Every figure you report belongs to that SHA. If the arm commits again afterwards, the figures are
+still valid — for the commit you named.
+
 Run the full set on one arm, then the other.
 
 ```bash

@@ -71,36 +71,48 @@ build: OK
 ## Tests
 ```
 npm test: PASS
-   ✓ 07-domino-rules > every one of the four rules is observed firing 317ms
- ✓ test/core/collide/manifold.test.ts (4 tests) 8ms
- ✓ test/core/foundation/aabb.test.ts (3 tests) 16ms
- ✓ test/core/foundation/rng.test.ts (5 tests) 1009ms
-   ✓ rng > nextU32 stays a u32 and nextFloat stays in [0, 1) 971ms
- ✓ test/scenes/06-attractor.test.ts (5 tests) 2028ms
-   ✓ 06-attractor > keeps all four bodies in bounded orbits for 6000 sub-steps 1852ms
- ✓ test/oracle/tunnelling.test.ts (7 tests) 5758ms
-   ✓ ORACLE §4: the verified anti-tunnelling envelope > stops a body whose per-sub-step travel is under the speculative margin, at every phase 992ms
-   ✓ ORACLE §4: the verified anti-tunnelling envelope > stops a body up to 8 m/s against a 0.1 m wall, at every one of 60 phases 2232ms
-   ✓ ORACLE §4: the speeds D032 was filed on (fixed in T021) > a 0.1 m circle at 18 m/s does not pass a 0.1 m wall — was D032 713ms
-   ✓ ORACLE §4: the speeds D032 was filed on (fixed in T021) > records the measured boundary, so a fix or a regression is visible as a number 1237ms
+ ✓ test/core/foundation/rot.test.ts (5 tests) 8ms
+ ✓ test/scenes/07-domino-rules.test.ts (8 tests) 1232ms
+   ✓ 07-domino-rules > the chain topples: every domino ends flat, in order 391ms
+ ✓ test/core/foundation/rng.test.ts (5 tests) 626ms
+   ✓ rng > nextU32 stays a u32 and nextFloat stays in [0, 1) 603ms
+ ✓ test/scenes/06-attractor.test.ts (5 tests) 1351ms
+   ✓ 06-attractor > keeps all four bodies in bounded orbits for 6000 sub-steps 1224ms
+ ✓ test/oracle/tunnelling.test.ts (7 tests) 3700ms
+   ✓ ORACLE §4: the verified anti-tunnelling envelope > stops a body whose per-sub-step travel is under the speculative margin, at every phase 669ms
+   ✓ ORACLE §4: the verified anti-tunnelling envelope > stops a body up to 8 m/s against a 0.1 m wall, at every one of 60 phases 1471ms
+   ✓ ORACLE §4: the speeds D032 was filed on (fixed in T021) > a 0.1 m circle at 18 m/s does not pass a 0.1 m wall — was D032 454ms
+   ✓ ORACLE §4: the speeds D032 was filed on (fixed in T021) > records the measured boundary, so a fix or a regression is visible as a number 734ms
 stdout | test/scenes/08-stress-300.test.ts > 08-stress-300 > records a measured step time with an injected clock
-08-stress-300 step time (raw, i9-9880H): pour median 2.777 ms, p95 3.787 ms; settled median 0.443 ms
+08-stress-300 step time (raw, i9-9880H): pour median 2.150 ms, p95 2.632 ms; settled median 0.360 ms
 
- ✓ test/scenes/08-stress-300.test.ts (7 tests) 7470ms
-   ✓ 08-stress-300 > none escape the container, and nothing goes non-finite over a long run 4274ms
-   ✓ 08-stress-300 > settles: the pile comes to rest instead of buzzing 1531ms
-   ✓ 08-stress-300 > records a measured step time with an injected clock 1525ms
+ ✓ test/scenes/08-stress-300.test.ts (7 tests) 5247ms
+   ✓ 08-stress-300 > none escape the container, and nothing goes non-finite over a long run 2845ms
+   ✓ 08-stress-300 > settles: the pile comes to rest instead of buzzing 1119ms
+   ✓ 08-stress-300 > records a measured step time with an injected clock 1164ms
 
  Test Files  78 passed (78)
       Tests  910 passed (910)
-   Start at  10:25:56
-   Duration  13.47s (transform 4.28s, setup 0ms, collect 18.83s, tests 50.34s, environment 41ms, prepare 21.55s)
+   Start at  16:31:29
+   Duration  9.16s (transform 2.65s, setup 0ms, collect 13.56s, tests 32.67s, environment 29ms, prepare 13.43s)
 
 ```
 
 ## Git history
 ```
-commits:       47
+commits:       51
+ebd4333 2026-12-04 trim how-it-works.html to the important part
+
+ 1 file changed, 88 insertions(+), 478 deletions(-)
+86bfe21 2026-12-04 add factory/how-it-works.html: the factory explained, with a pipeline schematic
+
+ 2 files changed, 1014 insertions(+), 1 deletion(-)
+6d5f843 2026-12-04 record the closing finding: the factory had a shaped blind spot
+
+ 2 files changed, 268 insertions(+)
+6b1e495 2026-12-04 T023: STATUS.md written and audited; terminal gate PASS
+
+ 7 files changed, 428 insertions(+), 47 deletions(-)
 2b2b1bb 2026-12-04 D038: record the stray-body observation as unconfirmed after three clean reproductions
 
  1 file changed, 31 insertions(+)
@@ -149,16 +161,4 @@ f0974bc 2026-12-04 T012 world PASS; file D030/D031; correct T002 boundary after 
 177277d 2026-12-04 T013 scenes DONE: all eight present, scenes gate PASS; file D028/D029, brief T018
 
  33 files changed, 8225 insertions(+), 1 deletion(-)
-7d07f0b 2026-12-04 brief T017: WorldInternal.contacts() + field ids, requested by ui-dev
-
- 3 files changed, 103 insertions(+), 1 deletion(-)
-d41d99a 2026-12-04 changelog: record the scoped-gate exception and the better rule behind it
-
- 2 files changed, 45 insertions(+)
-cc685ff 2026-12-04 T012 world pipeline DONE: §2 surface + §3 round-trip verified in bare Node
-
- 36 files changed, 4830 insertions(+), 115 deletions(-)
-4cb9184 2026-12-04 T016 PASS; host is the actual §5 target hardware, so drop the 3.5x derate
-
- 6 files changed, 317 insertions(+), 31 deletions(-)
 ```
